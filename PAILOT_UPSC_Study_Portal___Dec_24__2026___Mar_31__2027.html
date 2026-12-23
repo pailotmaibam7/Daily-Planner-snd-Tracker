@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAILOT UPSC Study Portal · Dec 2026 – Mar 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.6);
+    }
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.4s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification Banner (No alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md shrink-0">
+          PM
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">PAILOT UPSC Study Portal</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Dec 24, 2026 – Mar 31, 2027 · 98-Day Master Plan</p>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+        <button data-tab="today" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Dashboard / Today</button>
+        <button data-tab="calendar" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Calendar Grid</button>
+        <button data-tab="phases" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Subject Phases</button>
+        <button data-tab="mistakes" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Mistake Book</button>
+        <button data-tab="analytics" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Analytics</button>
+        <button data-tab="challenge" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Friend Challenge</button>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-export-ics-header" title="Export Selected Day to .ics" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>.ICS</span>
+        </button>
+        <button id="btn-backup" title="Export JSON Backup" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </button>
+        <label title="Import JSON Backup" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <input id="input-import-json" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="btn-theme-toggle" title="Toggle Dark/Light Theme" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+          <!-- Sun / Moon swapped by JS -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile/Tablet Sub-Nav -->
+    <div class="lg:hidden border-t border-slate-200 dark:border-slate-800 overflow-x-auto px-3 py-2 flex items-center gap-1.5">
+      <button data-tab="today" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Today</button>
+      <button data-tab="calendar" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Calendar</button>
+      <button data-tab="phases" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Phases</button>
+      <button data-tab="mistakes" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Mistakes</button>
+      <button data-tab="analytics" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Analytics</button>
+      <button data-tab="challenge" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Challenge</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================== VIEW 1: DASHBOARD / TODAY ===================== -->
+    <section id="view-today" class="space-y-6">
+      <!-- Date & Phase Banner + Quick Actions -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="today-phase-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300">Phase 1 · Geography</span>
+            <span id="today-subtopic-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Geomorphology</span>
+            <span id="today-sfg-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">SFG #3 [421103] · 1d Lag</span>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btn-prev-day" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition" title="Previous Day">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <input id="input-active-date" type="date" min="2026-12-24" max="2027-03-31" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btn-next-day" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition" title="Next Day">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <span id="today-weekday-label" class="text-sm font-medium text-slate-500 dark:text-slate-400 ml-1">Thursday</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-add-block" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add Block
+          </button>
+          <button id="btn-reset-day" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            Reset to Template
+          </button>
+          <button id="btn-export-day-ics" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25 transition">
+            Export Day (.ics)
+          </button>
+        </div>
+      </div>
+
+      <!-- SFG 1-Day Lag Banner -->
+      <div id="sfg-lag-card" class="bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-amber-500/30 rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">SFG 2027 LEVEL 1</span>
+            <span id="sfg-lag-status" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Loading SFG test...</span>
+          </div>
+          <p id="sfg-lag-syllabus" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+          <p id="sfg-lag-sources" class="text-[11px] text-slate-400 dark:text-slate-500 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl">
+            <input id="toggle-sfg-lag" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+            <span>1-Day Lag Active</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- KPI Row: Progress Ring + Editable Focus Timer + Subject Hour Counters -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Daily Progress Ring Card -->
+        <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
+          <div class="relative w-20 h-20 shrink-0">
+            <svg class="w-20 h-20" viewBox="0 0 100 100">
+              <circle class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="9" fill="transparent" r="40" cx="50" cy="50" />
+              <circle id="daily-progress-ring" class="progress-ring__circle text-indigo-600 dark:text-indigo-500 stroke-current" stroke-width="9" stroke-linecap="round" fill="transparent" r="40" cx="50" cy="50" stroke-dasharray="251.327" stroke-dashoffset="251.327" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="daily-progress-pct" class="text-lg font-extrabold">0%</span>
+              <span class="text-[9px] font-medium text-slate-500 dark:text-slate-400">DONE</span>
+            </div>
+          </div>
+          <div class="space-y-1 min-w-0">
+            <h2 class="text-sm font-bold">Daily Completion</h2>
+            <p id="daily-progress-text" class="text-xs text-slate-500 dark:text-slate-400">0 of 7 study blocks</p>
+            <p id="daily-total-hours-text" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">12.0h study · 3.5h break</p>
+          </div>
+        </div>
+
+        <!-- Editable Focus Timer Card (Dark-Indigo Aesthetic) -->
+        <div class="lg:col-span-5 bg-[#12142b] text-white border border-indigo-500/30 rounded-2xl p-5 flex flex-col justify-between shadow-lg space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-indigo-200/80">FOCUS TIMER</span>
+            <div class="flex items-center gap-1">
+              <button data-timer-mins="25" class="timer-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#232645] hover:bg-[#2f335c] text-slate-200 transition">25m</button>
+              <button data-timer-mins="50" class="timer-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#232645] hover:bg-[#2f335c] text-slate-200 transition">50m</button>
+              <button data-timer-mins="60" class="timer-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#232645] hover:bg-[#2f335c] text-slate-200 transition">60m</button>
+              <button id="btn-timer-custom-toggle" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/25 hover:bg-indigo-500/40 text-indigo-200 transition">Custom</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <button id="timer-display" title="Click to edit MM:SS directly" class="text-4xl font-extrabold tabular-nums tracking-tight text-white hover:text-indigo-200 transition text-left">50:00</button>
+              <div id="timer-label" class="text-xs text-slate-400 truncate max-w-[220px] mt-0.5">Ready for next block</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-timer-start" class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#5b5ce6] hover:bg-[#4c4dd6] text-white shadow-md transition">Start</button>
+              <button id="btn-timer-reset" class="px-4 py-2.5 rounded-2xl text-sm font-semibold bg-[#232645] hover:bg-[#2f335c] text-slate-200 transition">Reset</button>
+            </div>
+          </div>
+
+          <!-- Inline Custom MM:SS Editor & Quick Stepper -->
+          <div id="timer-custom-panel" class="hidden pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5">
+              <input id="timer-edit-mins" type="number" min="0" max="300" value="50" class="w-16 bg-[#1d203d] border border-indigo-400/30 rounded-lg px-2 py-1 text-center font-bold tabular-nums text-white" />
+              <span class="text-slate-400 font-bold">:</span>
+              <input id="timer-edit-secs" type="number" min="0" max="59" value="00" class="w-14 bg-[#1d203d] border border-indigo-400/30 rounded-lg px-2 py-1 text-center font-bold tabular-nums text-white" />
+              <button id="btn-timer-apply-custom" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-600 font-semibold text-white">Set</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button data-step-mins="-5" class="timer-step px-2 py-1 rounded-lg bg-[#232645] hover:bg-[#2f335c] font-semibold">-5m</button>
+              <button data-step-mins="5" class="timer-step px-2 py-1 rounded-lg bg-[#232645] hover:bg-[#2f335c] font-semibold">+5m</button>
+              <button data-step-mins="15" class="timer-step px-2 py-1 rounded-lg bg-[#232645] hover:bg-[#2f335c] font-semibold">+15m</button>
+            </div>
+          </div>
+
+          <!-- Block Selector Sync -->
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="text-slate-400 shrink-0">Sync block:</span>
+            <select id="timer-block-select" class="w-full bg-[#1d203d] border border-white/10 rounded-lg px-2 py-1 text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-400"></select>
+          </div>
+        </div>
+
+        <!-- Subject Hours Summary -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daily Subject Split</span>
+            <span class="text-[11px] text-slate-400">Live</span>
+          </div>
+          <div id="subject-hour-counters" class="grid grid-cols-2 gap-2 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Timetable List -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-sm font-bold">Balanced Daily Timetable (7:30 AM – 11:00 PM)</h3>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Edit times, subject, or topic notes</span>
+        </div>
+        <div id="timetable-list" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ===================== SELF-REFLECTION ACCOUNTABILITY SHEET ===================== -->
+      <div id="accountability-sheet" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h3 class="text-lg font-extrabold tracking-tight">Daily Accountability Sheet & Self-Reflection</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Saved per date in localStorage · Printable & exportable as Markdown</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-export-reflection-md" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Export .md</button>
+            <button id="btn-print-reflection" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">Print Sheet</button>
+          </div>
+        </div>
+
+        <!-- 1. Goals for Today -->
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-bold">1. Goals for Today</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div class="flex items-center gap-2"><span>🎯</span><input data-goal="0" type="text" placeholder="Goal 1 (e.g., Complete SFG error log + 50 Qs)" class="refl-goal w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" /></div>
+            <div class="flex items-center gap-2"><span>📘</span><input data-goal="1" type="text" placeholder="Goal 2 (e.g., Sociology thinkers condensation)" class="refl-goal w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" /></div>
+            <div class="flex items-center gap-2"><span>🚀</span><input data-goal="2" type="text" placeholder="Goal 3 (e.g., 2 Mains answer outlines)" class="refl-goal w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" /></div>
+            <div class="flex items-center gap-2"><span>✨</span><input data-goal="3" type="text" placeholder="Goal 4 (e.g., SSB narration + 60s lecturette)" class="refl-goal w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" /></div>
+            <div class="flex items-center gap-2 md:col-span-2"><span>☀️</span><input data-goal="4" type="text" placeholder="Goal 5 (e.g., CA static linking + Mistake Book clear)" class="refl-goal w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" /></div>
+          </div>
+        </div>
+
+        <!-- 2. Schedule Snapshot -->
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold">2. Schedule Snapshot (Time · Subject · Task/Notes)</h4>
+          <div id="reflection-schedule-snapshot" class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 3. Daily Self-Reflection Questionnaire -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold">3. Daily Self-Reflection Questionnaire</h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold mb-1">What went well today?</label>
+              <textarea id="refl-went-well" rows="2" placeholder="Highlight your sharpest block, recall accuracy, or discipline win..." class="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Concrete Win Tag</label>
+              <select id="refl-win-tag" class="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+                <option value="Zero-phone deep work">Zero-phone deep work</option>
+                <option value="SFG OMR discipline">SFG OMR discipline</option>
+                <option value="Sociology answer structure">Sociology answer structure</option>
+                <option value="SSB voice fluency">SSB voice fluency</option>
+                <option value="Consistent breaks">Consistent breaks</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">What was the #1 leak/distraction & how do I fix it tomorrow?</label>
+              <textarea id="refl-leak-fix" rows="2" placeholder="Name the exact leak and one concrete guard for tomorrow..." class="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">One concept/answer I can teach aloud without notes</label>
+              <textarea id="refl-teach-aloud" rows="2" placeholder="Write the core thesis or diagram you can explain from memory..." class="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span>Target Completion %</span>
+                <span id="refl-pct-label" class="font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+              </div>
+              <input id="refl-pct-slider" type="range" min="0" max="100" step="5" value="0" class="w-full accent-indigo-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">SFG / OMR Accuracy Note</label>
+              <input id="refl-sfg-note" type="text" placeholder="e.g., 68/100, 9 silly mistakes, 4 guess hits" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">4.5h Soc / 5h Prelims (2h CA) / 1.5h SSB & Breaks?</label>
+              <select id="refl-split-check" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs">
+                <option value="Yes — Honored split & breaks">Yes — Honored split & breaks</option>
+                <option value="Mostly — Minor time shift">Mostly — Minor time shift</option>
+                <option value="No — Needed recovery/lag">No — Needed recovery/lag</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Notes</label>
+            <textarea id="refl-notes" rows="2" placeholder="Additional observations, energy level, or tomorrow's first-minute cue..." class="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 2: CALENDAR GRID ===================== -->
+    <section id="view-calendar" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div>
+          <h2 class="text-base font-bold">98-Day Master Calendar</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Dec 24, 2026 – Mar 31, 2027 · Click any date to open & edit its daily schedule</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-month="2026-12" class="month-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Dec 2026</button>
+          <button data-month="2027-01" class="month-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Jan 2027</button>
+          <button data-month="2027-02" class="month-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Feb 2027</button>
+          <button data-month="2027-03" class="month-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Mar 2027</button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-3 sm:p-5">
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 3: SUBJECT PHASES & EDITOR ===================== -->
+    <section id="view-phases" class="hidden space-y-6">
+      <!-- Bulk Shift Tool -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">Phase / Subject Manager</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Rename phases, shift date ranges, or bulk-apply a new Prelims subject from any start date onward.</p>
+          </div>
+          <div class="flex flex-wrap items-end gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">From Date</label>
+              <input id="bulk-start-date" type="date" value="2027-01-04" min="2026-12-24" max="2027-03-31" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">To Date</label>
+              <input id="bulk-end-date" type="date" value="2027-01-17" min="2026-12-24" max="2027-03-31" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">New Prelims Subject</label>
+              <input id="bulk-subject-name" type="text" placeholder="e.g., Polity" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs w-40" />
+            </div>
+            <button id="btn-bulk-apply" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Bulk Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phases List -->
+      <div id="phases-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 4: MISTAKE BOOK & REVISION LINKER ===================== -->
+    <section id="view-mistakes" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-base font-bold">Mistake Book & Revision Linker</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Capture weak topics or SFG mistakes tagged by subject and link them straight to a revision date.</p>
+        </div>
+        <form id="form-mistake" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <input id="mistake-topic" type="text" required placeholder="Topic or question mistake (e.g., Coriolis force direction in Southern Hemisphere)" class="sm:col-span-5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="mistake-subject" class="sm:col-span-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <option value="Geography">Geography</option>
+            <option value="Polity">Polity</option>
+            <option value="Economy">Economy</option>
+            <option value="Environment">Environment</option>
+            <option value="History">History</option>
+            <option value="Sci & Tech">Sci & Tech</option>
+            <option value="Sociology">Sociology</option>
+            <option value="CA">CA</option>
+            <option value="SSB">SSB</option>
+          </select>
+          <input id="mistake-date" type="date" value="2027-01-03" min="2026-12-24" max="2027-03-31" class="sm:col-span-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" />
+          <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Add Entry</button>
+        </form>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold">Logged Mistakes & Revision Queue</span>
+          <select id="mistake-filter" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs">
+            <option value="ALL">All Subjects</option>
+            <option value="Geography">Geography</option>
+            <option value="Polity">Polity</option>
+            <option value="Economy">Economy</option>
+            <option value="Environment">Environment</option>
+            <option value="History">History</option>
+            <option value="Sci & Tech">Sci & Tech</option>
+            <option value="Sociology">Sociology</option>
+            <option value="CA">CA</option>
+            <option value="SSB">SSB</option>
+          </select>
+        </div>
+        <div id="mistakes-list" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 5: ANALYTICS ===================== -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">98-Day Window</span>
+          <div id="stat-total-completed-hours" class="text-2xl font-extrabold mt-1">0.0 hrs</div>
+          <p class="text-xs text-slate-500 mt-0.5">Total study hours completed</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Days</span>
+          <div id="stat-active-days" class="text-2xl font-extrabold mt-1">0 / 98</div>
+          <p class="text-xs text-slate-500 mt-0.5">Days with at least 1 block done</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mistakes Resolved</span>
+          <div id="stat-mistakes-resolved" class="text-2xl font-extrabold mt-1">0 / 0</div>
+          <p class="text-xs text-slate-500 mt-0.5">From Mistake Book</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Target</span>
+          <div class="text-2xl font-extrabold mt-1">12.0 hrs</div>
+          <p class="text-xs text-slate-500 mt-0.5">SFG + Prelims + Soc + CA + SSB</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h3 class="text-sm font-bold mb-4">Hours Completed by Subject (Dec 24, 2026 – Mar 31, 2027)</h3>
+        <div id="analytics-bars" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 6: SUPABASE SYNC & FRIEND CHALLENGE ===================== -->
+    <section id="view-challenge" class="hidden space-y-6">
+      <!-- Connection & Room Config -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Supabase Sync & Friend Challenge</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Connect a shared Supabase project & room code to trace daily hours, streaks, and SFG progress side-by-side.</p>
+          </div>
+          <span id="supa-status-badge" class="self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Not Connected</span>
+        </div>
+
+        <form id="form-supa-config" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Supabase Project URL</label>
+            <input id="supa-url" type="url" required placeholder="https://xxxx.supabase.co" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Anon Public Key</label>
+            <input id="supa-key" type="password" required placeholder="eyJhbGciOi..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Challenge Room Code</label>
+            <input id="supa-room" type="text" required placeholder="upsc-2027-warriors" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Your Display Name</label>
+            <input id="supa-name" type="text" required placeholder="Pailot" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2" />
+          </div>
+          <div class="md:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Save & Connect</button>
+              <button type="button" id="btn-supa-sync" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">Sync My Progress & Refresh</button>
+              <button type="button" id="btn-supa-copy-sql" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Copy Setup SQL</button>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+              <input id="supa-auto-sync" type="checkbox" class="w-4 h-4 rounded accent-indigo-600" />
+              <span>Auto-sync on block toggle</span>
+            </label>
+          </div>
+        </form>
+      </div>
+
+      <!-- Head-to-Head Leaderboard -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold">Challenge Leaderboard (Live)</h3>
+            <p id="challenge-room-label" class="text-xs text-slate-500 dark:text-slate-400">Connect Supabase above to compare with your friend in real time.</p>
+          </div>
+          <span id="supa-last-sync" class="text-[11px] text-slate-400"></span>
+        </div>
+        <div id="challenge-leaderboard" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 1-Time SQL Setup Reference -->
+      <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <summary class="text-xs font-bold cursor-pointer select-none text-indigo-600 dark:text-indigo-400">First-time Supabase Setup (Run this SQL once in Supabase SQL Editor)</summary>
+        <pre id="supa-sql-snippet" class="mt-3 p-3.5 rounded-xl bg-slate-950 text-slate-200 text-[11px] overflow-x-auto leading-relaxed">create table if not exists public.study_challenge (
+  room_code text not null,
+  member_name text not null,
+  total_hours numeric default 0,
+  today_pct integer default 0,
+  active_days integer default 0,
+  mistakes_resolved integer default 0,
+  today_date text,
+  subject_hours jsonb default '{}'::jsonb,
+  updated_at timestamptz default now(),
+  primary key (room_code, member_name)
+);
+
+alter table public.study_challenge enable row level security;
+
+create policy "Allow room read/write"
+on public.study_challenge
+for all
+using (true)
+with check (true);</pre>
+      </details>
+    </section>
+  </main>
+
+  <!-- Inline Block Edit Modal -->
+  <div id="modal-edit-block" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold" id="modal-block-heading">Edit Study Block</h3>
+        <button id="btn-close-modal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-edit-block" class="space-y-3">
+        <input type="hidden" id="edit-block-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Start Time</label>
+            <input id="edit-start" type="time" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">End Time</label>
+            <input id="edit-end" type="time" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Block Title</label>
+          <input id="edit-title" type="text" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Subject Category</label>
+          <select id="edit-subject" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <option value="Prelims">Prelims / SFG</option>
+            <option value="Sociology">Sociology</option>
+            <option value="CA">CA (Current Affairs)</option>
+            <option value="SSB">SSB & English</option>
+            <option value="Recall">Active Recall</option>
+            <option value="Break">Break</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Topic Notes</label>
+          <textarea id="edit-notes" rows="2" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" placeholder="Specific sub-topics, pages, or answer outlines..."></textarea>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="btn-delete-block" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition">Delete</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-cancel-modal" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'pailot_upsc_portal_v1';
+      const START_DATE = '2026-12-24';
+      const END_DATE = '2027-03-31';
+
+      // SFG 2027 Level 1 Official Schedule from uploaded PDF (Test 1 to Test 44)
+      const SFG_SCHEDULE = [
+        { code: '421101', no: 1,  date: '2026-12-21', subject: 'Polity', syllabus: 'Historical background, Making of Constitution, Preamble, Basic Structure, Citizenship, FR, DPSP, FD, Emergency', primary: 'NCERT Class VI–XII Polity', secondary: 'Mastering Indian Polity (ForumIAS)' },
+        { code: '421102', no: 2,  date: '2026-12-22', subject: 'Polity', syllabus: 'Federalism, Centre-State Relations, Inter-State, Constitutional & Non-Constitutional Bodies, Judiciary', primary: 'NCERT Class IX & XI Polity', secondary: 'Mastering Indian Polity & Governance' },
+        { code: '421103', no: 3,  date: '2026-12-23', subject: 'Polity', syllabus: 'Parliament, State Legislature, Elections, Political Parties, Anti-Defection', primary: 'NCERT Class VIII, IX, X & XI Polity', secondary: 'Mastering Indian Polity & Governance' },
+        { code: '421104', no: 4,  date: '2026-12-24', subject: 'Polity', syllabus: 'Central & State Executive, Services, Public Service Commissions, Special Provisions', primary: 'NCERT Class VIII & XI Polity', secondary: 'Mastering Indian Polity (ForumIAS)' },
+        { code: '421105', no: 5,  date: '2026-12-28', subject: 'Polity', syllabus: 'Local Self Government, Panchayats, Municipalities, UTs, Governance, RTI, Citizen Charter', primary: 'NCERT Class VI, VIII & XI Polity', secondary: 'Mastering Indian Governance' },
+        { code: '421106', no: 6,  date: '2026-12-29', subject: 'Modern History', syllabus: 'Advent of Europeans, Consolidation of British Power, Revolt of 1857, Socio-Religious Reforms', primary: 'NCERT Class VIII & XII History, TN SCERT', secondary: 'ForumIAS Modern India Red Book / Spectrum' },
+        { code: '421107', no: 7,  date: '2026-12-30', subject: 'Modern History', syllabus: 'Rise of Nationalism, INC Moderates/Extremists, Revolutionary Phase, WWI, Gandhi, NCM & Khilafat', primary: 'NCERT Class VIII & XII History', secondary: 'ForumIAS Modern India Red Book / Spectrum' },
+        { code: '421108', no: 8,  date: '2026-12-31', subject: 'Modern History', syllabus: 'Simon Commission, Nehru Report, CDM, RTC, WWII, Quit India, INA, Partition & Independence', primary: 'NCERT Class VIII, X & XII History', secondary: 'ForumIAS Modern India Red Book / Spectrum' },
+        { code: '421109', no: 9,  date: '2027-01-04', subject: 'Modern History', syllabus: 'Constitutional/Judicial Developments, Economic Impact, Peasant/Tribal Movements, Press & Education', primary: 'NCERT Class VIII & XII History', secondary: 'ForumIAS Modern India Red Book / Spectrum' },
+        { code: '421110', no: 10, date: '2027-01-05', subject: 'Science & Tech', syllabus: 'Optics, Sound, Forces & Laws of Motion, Matter, Atoms, Electricity', primary: 'NCERT Class VI–X Science (Old & Curiosity)', secondary: 'Newspapers & Blogs' },
+        { code: '421111', no: 11, date: '2027-01-06', subject: 'Science & Tech', syllabus: 'General Biology, Cell, Genetics, Human & Plant Physiology, Health & Diseases', primary: 'NCERT Class VI–XII Science & Biology', secondary: 'ForumIAS Sci & Tech Red Book / EPIC' },
+        { code: '421112', no: 12, date: '2027-01-07', subject: 'Science & Tech', syllabus: 'IT & Telecom, Space, Robotics, Biotechnology, Defence, Nuclear & Nano Tech', primary: 'NCERT Class XII Biology', secondary: 'ForumIAS Sci & Tech Red Book / EPIC' },
+        { code: '421301', no: 13, date: '2027-01-08', subject: 'Revision Test', syllabus: 'Syllabus of Tests 1 to 12', primary: 'Same as Tests 1–12', secondary: 'SFG Mastering Series' },
+        { code: '421113', no: 14, date: '2027-01-11', subject: 'Environment', syllabus: 'Ecology & Ecosystems, Ecosystem Services, Biomes, Terrestrial & Aquatic Ecosystems', primary: 'NCERT Class XII Biology', secondary: 'ForumIAS Environment Red Book' },
+        { code: '421114', no: 15, date: '2027-01-12', subject: 'Environment', syllabus: 'Environmental Pollution, EIA, Disaster Management, Legislations, Climate Change', primary: 'NCERT Class XI Geo & Chemistry', secondary: 'ForumIAS Environment & DM Red Books' },
+        { code: '421115', no: 16, date: '2027-01-13', subject: 'Environment', syllabus: 'Mitigation Strategies, UNFCCC Summits, Conventions, Climate Finance', primary: 'Economic Survey 2025–26', secondary: 'ForumIAS Environment Red Book' },
+        { code: '421116', no: 17, date: '2027-01-14', subject: 'Environment', syllabus: 'Biodiversity, Forests, Protected Areas, Flora/Fauna, Conservation Acts', primary: 'NCERT Class XI Geo & XII Biology', secondary: 'ForumIAS Environment Red Book' },
+        { code: '322301', no: 18, date: '2027-01-15', subject: 'CSAT', syllabus: 'CSAT Full Syllabus Test (1 Hour)', primary: 'PYQs & Practice', secondary: 'ForumIAS CSAT' },
+        { code: '421117', no: 19, date: '2027-01-18', subject: 'Economy', syllabus: 'Microeconomics, National Income Accounting, Growth & Inclusive Development', primary: 'NCERT Class VII, X, XI & XII Econ', secondary: 'ForumIAS Economy Red Book / Ramesh Singh' },
+        { code: '421118', no: 20, date: '2027-01-19', subject: 'Economy', syllabus: 'Banking, Monetary Policy, Money & Capital Markets', primary: 'NCERT Class VII & XII Econ', secondary: 'ForumIAS Economy Red Book / Survey' },
+        { code: '421119', no: 21, date: '2027-01-20', subject: 'Economy', syllabus: 'Fiscal Policy, Budgetary Economics, Public Finance, Taxation', primary: 'NCERT Class X & XII Econ', secondary: 'Budget 2026–27 & Survey 2025–26' },
+        { code: '421120', no: 22, date: '2027-01-21', subject: 'Economy', syllabus: 'Evolution of Indian Economy, Planning, Inflation, Poverty, Unemployment, SDG', primary: 'NCERT Class XI & XII Econ', secondary: 'Economy Red Book & Survey' },
+        { code: '421302', no: 23, date: '2027-01-22', subject: 'Revision Test', syllabus: 'Syllabus of Tests 14 to 17 and 19 to 22', primary: 'Same as Tests 14–22', secondary: 'SFG Mastering Series' },
+        { code: '421121', no: 24, date: '2027-01-25', subject: 'Economy', syllabus: 'Indian Industry, Service Sector, Infrastructure, Insurance Sector', primary: 'NCERT Class VIII & X Econ', secondary: 'Economy Red Book & Survey' },
+        { code: '421122', no: 25, date: '2027-01-27', subject: 'Economy', syllabus: 'External Sector, Trade, BoP, Global Financial Architecture', primary: 'NCERT Class X–XII Econ', secondary: 'Economy Red Book & Survey' },
+        { code: '421123', no: 26, date: '2027-01-28', subject: 'Geography', syllabus: 'The Earth & Universe, Geomorphology, Vulcanism, Earthquakes, Weathering', primary: 'NCERT Class VI & XI Geography', secondary: 'GC Leong & ForumIAS Geo Red Book' },
+        { code: '422302', no: 27, date: '2027-01-29', subject: 'CSAT', syllabus: 'CSAT Full Syllabus Test (1 Hour)', primary: 'PYQs & Practice', secondary: 'ForumIAS CSAT' },
+        { code: '421124', no: 28, date: '2027-02-01', subject: 'Geography', syllabus: 'Landforms, Running Water, Glaciers, Deserts, Coastal, Oceanography', primary: 'NCERT Class XI Geography', secondary: 'GC Leong & ForumIAS Geo Red Book' },
+        { code: '421125', no: 29, date: '2027-02-02', subject: 'Geography', syllabus: 'Climatology, Weather, Atmospheric Circulation, World Climatic Regions', primary: 'NCERT Class VII & XI Geography', secondary: 'GC Leong & ForumIAS Geo Red Book' },
+        { code: '421126', no: 30, date: '2027-02-03', subject: 'Geography', syllabus: 'India Physical Geography: Physiography, Location, Drainage, Climate, Soils, Vegetation', primary: 'NCERT Class VII, IX & XI Geography', secondary: 'DR Khullar & Geo Red Book' },
+        { code: '421127', no: 31, date: '2027-02-04', subject: 'Geography', syllabus: 'Human & Economic Geography, Agriculture, Minerals, Energy, Population, Urbanisation', primary: 'NCERT Class VIII & XII Geography', secondary: 'Agriculture & Geo Red Books' },
+        { code: '421303', no: 32, date: '2027-02-05', subject: 'Revision Test', syllabus: 'Syllabus of Tests 24 to 26 and 28 to 31', primary: 'Same as Tests 24–31', secondary: 'SFG Mastering Series' },
+        { code: '421128', no: 33, date: '2027-02-08', subject: 'Ancient History', syllabus: 'Stone Age, IVC, Vedic Age, Mahajanapadas, Buddhism & Jainism, Mauryas', primary: 'NCERT Class VI, VII & XII History', secondary: 'TN SCERT Class XI Vol I' },
+        { code: '421129', no: 34, date: '2027-02-09', subject: 'Ancient History', syllabus: 'Post-Mauryan, Guptas, Vakatakas, Harsha, Sangam Age, South India', primary: 'NCERT Class VI, VII & XII History', secondary: 'TN SCERT Class XI Vol I' },
+        { code: '421130', no: 35, date: '2027-02-10', subject: 'Medieval History', syllabus: 'Three Empires, Delhi Sultanate, Mughal Empire, Imperial Cholas, Agrarian Society', primary: 'NCERT Class VII, VIII & XII History', secondary: 'TN SCERT Class XI Vol I & II' },
+        { code: '421131', no: 36, date: '2027-02-11', subject: 'Medieval History', syllabus: 'Vijayanagara, Bahamani, Marathas, Bhakti & Sufi Movements, Regional Cultures', primary: 'NCERT Class VII, VIII & XII History', secondary: 'TN SCERT Class XI Vol II' },
+        { code: '422303', no: 37, date: '2027-02-12', subject: 'CSAT', syllabus: 'CSAT Full Syllabus Test (1 Hour)', primary: 'PYQs & Practice', secondary: 'ForumIAS CSAT' },
+        { code: '421132', no: 38, date: '2027-02-15', subject: 'Art & Culture', syllabus: 'Rock Paintings, IVC Art, Architecture, Sculpture, Pottery, Paintings, Heritage', primary: 'NCERT Class XI & XII Fine Arts', secondary: 'Nitin Singhania & Art Red Book' },
+        { code: '421133', no: 39, date: '2027-02-16', subject: 'Art & Culture', syllabus: 'Music, Dance, Theatre, Puppetry, Languages, Literature, Philosophy, GI Tags', primary: 'NCERT Class VII & XI Knowledge Traditions', secondary: 'Nitin Singhania & Art Red Book' },
+        { code: '421134', no: 40, date: '2027-02-17', subject: 'Art & Culture', syllabus: 'Religion, Culture Abroad, Awards, Law & Culture, Cultural Institutions', primary: 'NCERT Class VII & XI', secondary: 'Art & Culture Red Book' },
+        { code: '422304', no: 41, date: '2027-02-19', subject: 'CSAT', syllabus: 'CSAT Full Syllabus Test (1 Hour)', primary: 'PYQs & Practice', secondary: 'ForumIAS CSAT' },
+        { code: '421135', no: 42, date: '2027-02-22', subject: 'Art & Culture', syllabus: 'Comprehensive Cultural Synthesis & Fairs/Festivals', primary: 'NCERT & Art Red Book', secondary: 'Nitin Singhania' },
+        { code: '421304', no: 44, date: '2027-02-23', subject: 'Revision Test', syllabus: 'Syllabus of Tests 33 to 36, 38 to 41 and 43 (End of Program)', primary: 'Same as Tests 33–43', secondary: 'SFG Mastering Series' }
+      ];
+
+      function addDays(dateStr, days) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + days));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      function getSfgForDate(dateStr, lagEnabled) {
+        const offset = lagEnabled ? 1 : 0;
+        return SFG_SCHEDULE.find(item => addDays(item.date, offset) === dateStr) || null;
+      }
+
+      // Geography Phase 1 exact daily sub-subjects (Dec 24, 2026 - Jan 3, 2027)
+      const GEO_DAILY_MAP = {
+        '2026-12-24': 'Geomorphology: Earth Interior & Plate Tectonics',
+        '2026-12-25': 'Geomorphology: Landforms, Rocks & Earthquakes',
+        '2026-12-26': 'Climatology: Atmosphere & Pressure Belts',
+        '2026-12-27': 'Climatology: Winds, Jet Streams, Cyclones & Koppen',
+        '2026-12-28': 'Oceanography: Relief, Temp & Salinity',
+        '2026-12-29': 'Oceanography: Currents, Tides & Coral Reefs',
+        '2026-12-30': 'Indian Geography: Physiography & River Systems',
+        '2026-12-31': 'Indian Geography: Monsoon, Soils & Vegetation',
+        '2027-01-01': 'Human & Economic Geography: Resources & Agriculture',
+        '2027-01-02': 'Human & Economic Geography: Industries, Trade & Demographics',
+        '2027-01-03': 'Full Geography Mock & Mistake Book Audit'
+      };
+
+      const SUBJECT_STYLES = {
+        Prelims:   { pill: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300', bar: 'bg-indigo-500', dot: 'bg-indigo-500' },
+        Sociology: { pill: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300', bar: 'bg-emerald-500', dot: 'bg-emerald-500' },
+        CA:        { pill: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300', bar: 'bg-amber-500', dot: 'bg-amber-500' },
+        SSB:       { pill: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-500/20 dark:text-fuchsia-300', bar: 'bg-fuchsia-500', dot: 'bg-fuchsia-500' },
+        Recall:    { pill: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-500/20 dark:text-cyan-300', bar: 'bg-cyan-500', dot: 'bg-cyan-500' },
+        Break:     { pill: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400', bar: 'bg-slate-400', dot: 'bg-slate-400' }
+      };
+
+      const PHASE_COLORS = [
+        'bg-indigo-500', 'bg-sky-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'bg-violet-500'
+      ];
+
+      function defaultPhases() {
+        return [
+          { id: 'p1', name: 'Phase 1 · Geography Prelims', subject: 'Geography', start: '2026-12-24', end: '2027-01-03', color: 'bg-indigo-500' },
+          { id: 'p2', name: 'Phase 2 · Polity', subject: 'Polity', start: '2027-01-04', end: '2027-01-17', color: 'bg-sky-500' },
+          { id: 'p3', name: 'Phase 3 · Economy', subject: 'Economy', start: '2027-01-18', end: '2027-01-31', color: 'bg-emerald-500' },
+          { id: 'p4', name: 'Phase 4 · Environment & Ecology', subject: 'Environment', start: '2027-02-01', end: '2027-02-14', color: 'bg-amber-500' },
+          { id: 'p5', name: 'Phase 5 · Modern History & Art/Culture', subject: 'Modern History & Art/Culture', start: '2027-02-15', end: '2027-02-28', color: 'bg-rose-500' },
+          { id: 'p6', name: 'Phase 6 · Sci & Tech + Full Mocks', subject: 'Science & Tech + Full Mocks', start: '2027-03-01', end: '2027-03-31', color: 'bg-violet-500' }
+        ];
+      }
+
+      function buildDefaultBlocksForDate(dateStr) {
+        const phase = getPhaseForDate(dateStr);
+        const subj = phase ? phase.subject : 'Prelims';
+        const geoNote = GEO_DAILY_MAP[dateStr] || `${subj} core static reading & SFG error review`;
+        const sfg = getSfgForDate(dateStr, state.sfgLagEnabled !== false);
+        const sfgTitle = sfg
+          ? `SFG #${sfg.no} [${sfg.code}] · ${sfg.subject} (1d Lag)`
+          : 'SFG Morning Test / Error Audit';
+        const sfgNotes = sfg
+          ? `PDF Date: ${sfg.date} → Attempted ${dateStr} · ${sfg.syllabus}`
+          : `${subj} daily OMR drill & error tagging`;
+        return [
+          { id: `${dateStr}-b1`, start: '07:30', end: '08:30', title: sfgTitle, subject: 'Prelims', notes: sfgNotes, done: false },
+          { id: `${dateStr}-b2`, start: '08:30', end: '09:30', title: 'Morning Break', subject: 'Break', notes: 'Breakfast & reset', done: false },
+          { id: `${dateStr}-b3`, start: '09:30', end: '11:30', title: `${subj} Static & Post-SFG Analysis`, subject: 'Prelims', notes: geoNote, done: false },
+          { id: `${dateStr}-b4`, start: '11:30', end: '12:30', title: 'Noon Break', subject: 'Break', notes: 'Lunch & rest', done: false },
+          { id: `${dateStr}-b5`, start: '12:30', end: '15:00', title: 'Sociology Optional (Part 1 — Thinkers/Theory)', subject: 'Sociology', notes: 'Paper I / II core notes & thinkers', done: false },
+          { id: `${dateStr}-b6`, start: '15:00', end: '16:30', title: 'SSB Prep & Spoken English', subject: 'SSB', notes: 'PIQ/SDT, OIR, PPDT, WAT/SRT, Lecturettes', done: false },
+          { id: `${dateStr}-b7`, start: '16:30', end: '17:30', title: 'Evening Break', subject: 'Break', notes: 'Tea, walk, reset', done: false },
+          { id: `${dateStr}-b8`, start: '17:30', end: '19:30', title: 'Sociology Optional (Part 2 — Answer Outlines)', subject: 'Sociology', notes: '2–3 Mains answer outlines + condensation', done: false },
+          { id: `${dateStr}-b9`, start: '19:30', end: '20:00', title: 'Dinner Break', subject: 'Break', notes: 'Light meal before night block', done: false },
+          { id: `${dateStr}-b10`, start: '20:00', end: '22:00', title: 'Current Affairs (CA)', subject: 'CA', notes: 'Newspaper + static-linked consolidation', done: false },
+          { id: `${dateStr}-b11`, start: '22:00', end: '23:00', title: 'Active Recall & Mistake Book', subject: 'Recall', notes: 'Review Mistake Book entries & weak maps/facts', done: false }
+        ];
+      }
+
+      function defaultReflection(dateStr) {
+        const blocks = ensureDayBlocks(dateStr);
+        const sfg = getSfgForDate(dateStr, state.sfgLagEnabled !== false);
+        return {
+          goals: [
+            sfg ? `Attempt & audit SFG #${sfg.no} [${sfg.code}] (${sfg.subject})` : 'Complete morning SFG error audit',
+            GEO_DAILY_MAP[dateStr] || 'Finish Prelims static block',
+            'Sociology: 2.5h thinkers + 2h Mains outlines',
+            'SSB: 1.5h narration / WAT / lecturette',
+            'CA 2h + Mistake Book active recall'
+          ],
+          wentWell: '',
+          winTag: 'Zero-phone deep work',
+          leakFix: '',
+          teachAloud: '',
+          completionPct: 0,
+          sfgNote: '',
+          splitCheck: 'Yes — Honored split & breaks',
+          notes: ''
+        };
+      }
+
+      // Application State
+      let state = loadState();
+      let activeTab = 'today';
+      let activeDate = START_DATE;
+      let activeMonth = '2026-12';
+      let timerInterval = null;
+      let timerRemainingSec = 50 * 60;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.phases && parsed.days) {
+              parsed.sfgLagEnabled = parsed.sfgLagEnabled !== false;
+              parsed.reflections = parsed.reflections || {};
+              parsed.supabase = parsed.supabase || { url: '', key: '', room: '', name: '', autoSync: false, lastSync: '' };
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('Failed to load state:', err);
+        }
+        return {
+          theme: 'dark',
+          sfgLagEnabled: true,
+          phases: defaultPhases(),
+          days: {},
+          reflections: {},
+          supabase: { url: '', key: '', room: '', name: '', autoSync: false, lastSync: '' },
+          mistakes: [
+            { id: 'm1', topic: 'Plate boundaries: Transform vs Convergent examples', subject: 'Geography', targetDate: '2027-01-03', resolved: false },
+            { id: 'm2', topic: 'Durkheim: Mechanical vs Organic Solidarity keywords', subject: 'Sociology', targetDate: '2026-12-27', resolved: false }
+          ]
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Failed to save state:', err);
+          showToast('Storage quota exceeded. Please export JSON backup.', 'error');
+        }
+      }
+
+      function getPhaseForDate(dateStr) {
+        return state.phases.find(p => dateStr >= p.start && dateStr <= p.end) || null;
+      }
+
+      function ensureDayBlocks(dateStr) {
+        if (!state.days[dateStr] || !Array.isArray(state.days[dateStr])) {
+          state.days[dateStr] = buildDefaultBlocksForDate(dateStr);
+        }
+        return state.days[dateStr];
+      }
+
+      function calcDurationHours(start, end) {
+        const [sh, sm] = start.split(':').map(Number);
+        const [eh, em] = end.split(':').map(Number);
+        let diff = (eh * 60 + em) - (sh * 60 + sm);
+        if (diff < 0) diff += 24 * 60;
+        return diff / 60;
+      }
+
+      function formatTime12(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 || 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+      }
+
+      function getWeekday(dateStr) {
+        const d = new Date(dateStr + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { weekday: 'long' });
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-600' : 'bg-slate-900 dark:bg-indigo-600';
+        el.className = `${bg} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto transition-all`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3000);
+      }
+
+      // Theme
+      function applyTheme() {
+        if (state.theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+
+      // Tab Switching
+      function switchTab(tab) {
+        activeTab = tab;
+        ['today', 'calendar', 'phases', 'mistakes', 'analytics', 'challenge'].forEach(t => {
+          document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = isActive
+            ? 'nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all'
+            : 'nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-all';
+        });
+        if (tab === 'today') renderToday();
+        if (tab === 'calendar') renderCalendar();
+        if (tab === 'phases') renderPhases();
+        if (tab === 'mistakes') renderMistakes();
+        if (tab === 'analytics') renderAnalytics();
+        if (tab === 'challenge') renderChallenge();
+      }
+
+      // Render Today View
+      function renderToday() {
+        const blocks = ensureDayBlocks(activeDate);
+        const phase = getPhaseForDate(activeDate);
+        const lagEnabled = state.sfgLagEnabled !== false;
+        const sfg = getSfgForDate(activeDate, lagEnabled);
+
+        document.getElementById('input-active-date').value = activeDate;
+        document.getElementById('today-weekday-label').textContent = getWeekday(activeDate);
+        document.getElementById('today-phase-badge').textContent = phase ? phase.name : 'Unassigned Phase';
+        document.getElementById('today-subtopic-badge').textContent = GEO_DAILY_MAP[activeDate] || (phase ? phase.subject : 'General');
+        document.getElementById('toggle-sfg-lag').checked = lagEnabled;
+
+        const sfgBadge = document.getElementById('today-sfg-badge');
+        const sfgStatus = document.getElementById('sfg-lag-status');
+        const sfgSyllabus = document.getElementById('sfg-lag-syllabus');
+        const sfgSources = document.getElementById('sfg-lag-sources');
+
+        if (sfg) {
+          sfgBadge.textContent = `SFG #${sfg.no} [${sfg.code}] · ${lagEnabled ? '1d Lag' : 'Direct'}`;
+          sfgStatus.textContent = `Test #${sfg.no} [${sfg.code}] · ${sfg.subject} — PDF Date: ${sfg.date} → Scheduled: ${activeDate}`;
+          sfgSyllabus.textContent = `Syllabus: ${sfg.syllabus}`;
+          sfgSources.textContent = `Primary: ${sfg.primary} · Secondary: ${sfg.secondary}`;
+        } else {
+          sfgBadge.textContent = 'SFG Off / Buffer';
+          sfgStatus.textContent = `No SFG Level 1 test scheduled on ${activeDate} (${lagEnabled ? '1-day lag active' : 'direct mode'}).`;
+          sfgSyllabus.textContent = 'Use 7:30–8:30 AM for PYQ OMR drill, CSAT practice, or Mistake Book revision.';
+          sfgSources.textContent = '';
+        }
+
+        // Sort blocks by start time
+        blocks.sort((a, b) => a.start.localeCompare(b.start));
+
+        // Sync timer block selector
+        const blockSelect = document.getElementById('timer-block-select');
+        const prevSel = blockSelect.value;
+        blockSelect.innerHTML = `<option value="">Manual / Free Timer</option>` + blocks
+          .filter(b => b.subject !== 'Break')
+          .map(b => {
+            const mins = Math.round(calcDurationHours(b.start, b.end) * 60);
+            return `<option value="${b.id}" data-mins="${mins}">${formatTime12(b.start)} · ${escapeHtml(b.title)} (${mins}m)</option>`;
+          }).join('');
+        if (prevSel && [...blockSelect.options].some(o => o.value === prevSel)) {
+          blockSelect.value = prevSel;
+        }
+
+        // Compute KPIs
+        let studyHrs = 0;
+        let breakHrs = 0;
+        let studyCount = 0;
+        let doneCount = 0;
+        const perSubj = { Prelims: 0, Sociology: 0, CA: 0, SSB: 0, Recall: 0 };
+
+        blocks.forEach(b => {
+          const h = calcDurationHours(b.start, b.end);
+          if (b.subject === 'Break') {
+            breakHrs += h;
+          } else {
+            studyHrs += h;
+            studyCount++;
+            if (b.done) doneCount++;
+            perSubj[b.subject] = (perSubj[b.subject] || 0) + h;
+          }
+        });
+
+        const pct = studyCount ? Math.round((doneCount / studyCount) * 100) : 0;
+        const circumference = 2 * Math.PI * 40;
+        document.getElementById('daily-progress-ring').style.strokeDashoffset = circumference - (pct / 100) * circumference;
+        document.getElementById('daily-progress-pct').textContent = `${pct}%`;
+        document.getElementById('daily-progress-text').textContent = `${doneCount} of ${studyCount} study blocks completed`;
+        document.getElementById('daily-total-hours-text').textContent = `${studyHrs.toFixed(1)} hrs study · ${breakHrs.toFixed(1)} hrs break`;
+
+        // Subject counters
+        const countersEl = document.getElementById('subject-hour-counters');
+        countersEl.innerHTML = Object.entries(perSubj).map(([k, v]) => {
+          const st = SUBJECT_STYLES[k] || SUBJECT_STYLES.Prelims;
+          return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+            <span class="flex items-center gap-1.5 font-medium"><span class="w-2 h-2 rounded-full ${st.dot}"></span>${k}</span>
+            <span class="font-bold tabular-nums">${v.toFixed(1)}h</span>
+          </div>`;
+        }).join('');
+
+        // Timetable list
+        const listEl = document.getElementById('timetable-list');
+        listEl.innerHTML = blocks.map(b => {
+          const st = SUBJECT_STYLES[b.subject] || SUBJECT_STYLES.Prelims;
+          const hrs = calcDurationHours(b.start, b.end);
+          const gcalUrl = buildGoogleCalUrl(activeDate, b);
+          return `<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40 ${b.done ? 'opacity-65' : ''}">
+            <div class="flex items-start gap-3 min-w-0">
+              ${b.subject !== 'Break' ? `<input type="checkbox" data-toggle-id="${b.id}" ${b.done ? 'checked' : ''} class="mt-1 w-4 h-4 rounded accent-indigo-600 cursor-pointer shrink-0" />` : `<div class="w-4 h-4 mt-1 flex items-center justify-center text-slate-400 shrink-0">☕</div>`}
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold tabular-nums text-indigo-600 dark:text-indigo-400">${formatTime12(b.start)} – ${formatTime12(b.end)}</span>
+                  <span class="text-[11px] font-medium text-slate-400">(${hrs.toFixed(1)}h)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${st.pill}">${b.subject}</span>
+                </div>
+                <div class="text-sm font-semibold ${b.done ? 'line-through' : ''} truncate">${escapeHtml(b.title)}</div>
+                ${b.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(b.notes)}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 pl-7 sm:pl-0">
+              ${b.subject !== 'Break' ? `<a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-indigo-500/20 dark:hover:text-indigo-300 transition">+ GCal</a>` : ''}
+              <button data-edit-id="${b.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Edit</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        // Bind checkbox & edit listeners
+        listEl.querySelectorAll('[data-toggle-id]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.dataset.toggleId;
+            const blk = blocks.find(x => x.id === id);
+            if (blk) {
+              blk.done = e.target.checked;
+              saveState();
+              renderToday();
+              if (state.supabase && state.supabase.autoSync && state.supabase.url && state.supabase.key) {
+                syncWithSupabase(true);
+              }
+            }
+          });
+        });
+        listEl.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => openEditModal(btn.dataset.editId));
+        });
+
+        renderReflectionSheet();
+      }
+
+      function renderReflectionSheet() {
+        const blocks = ensureDayBlocks(activeDate);
+        const refl = state.reflections[activeDate] || defaultReflection(activeDate);
+        state.reflections[activeDate] = refl;
+
+        document.querySelectorAll('.refl-goal').forEach((inp, i) => {
+          inp.value = (refl.goals && refl.goals[i]) || '';
+        });
+        document.getElementById('refl-went-well').value = refl.wentWell || '';
+        document.getElementById('refl-win-tag').value = refl.winTag || 'Zero-phone deep work';
+        document.getElementById('refl-leak-fix').value = refl.leakFix || '';
+        document.getElementById('refl-teach-aloud').value = refl.teachAloud || '';
+        document.getElementById('refl-pct-slider').value = refl.completionPct || 0;
+        document.getElementById('refl-pct-label').textContent = `${refl.completionPct || 0}%`;
+        document.getElementById('refl-sfg-note').value = refl.sfgNote || '';
+        document.getElementById('refl-split-check').value = refl.splitCheck || 'Yes — Honored split & breaks';
+        document.getElementById('refl-notes').value = refl.notes || '';
+
+        const snap = document.getElementById('reflection-schedule-snapshot');
+        snap.innerHTML = `<table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+            <tr><th class="py-2 px-3">Time</th><th class="py-2 px-3">Subject</th><th class="py-2 px-3">Task / Notes</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${blocks.map(b => `<tr>
+              <td class="py-1.5 px-3 font-mono whitespace-nowrap">${b.start}–${b.end}</td>
+              <td class="py-1.5 px-3 font-semibold">${escapeHtml(b.subject)}</td>
+              <td class="py-1.5 px-3 text-slate-600 dark:text-slate-300">${escapeHtml(b.title)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`;
+      }
+
+      function saveReflectionFromUI() {
+        const goals = [...document.querySelectorAll('.refl-goal')].map(i => i.value);
+        const pct = Number(document.getElementById('refl-pct-slider').value || 0);
+        document.getElementById('refl-pct-label').textContent = `${pct}%`;
+        state.reflections[activeDate] = {
+          goals,
+          wentWell: document.getElementById('refl-went-well').value,
+          winTag: document.getElementById('refl-win-tag').value,
+          leakFix: document.getElementById('refl-leak-fix').value,
+          teachAloud: document.getElementById('refl-teach-aloud').value,
+          completionPct: pct,
+          sfgNote: document.getElementById('refl-sfg-note').value,
+          splitCheck: document.getElementById('refl-split-check').value,
+          notes: document.getElementById('refl-notes').value
+        };
+        saveState();
+      }
+
+      // Render Calendar Grid
+      function renderCalendar() {
+        document.querySelectorAll('.month-btn').forEach(btn => {
+          const active = btn.dataset.month === activeMonth;
+          btn.className = active
+            ? 'month-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm'
+            : 'month-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        });
+
+        const [y, m] = activeMonth.split('-').map(Number);
+        const firstDay = new Date(y, m - 1, 1);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        let startOffset = firstDay.getDay() - 1; // Mon=0
+        if (startOffset < 0) startOffset = 6;
+
+        const grid = document.getElementById('calendar-grid');
+        let html = '';
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="h-20 sm:h-24 rounded-xl bg-slate-50/40 dark:bg-slate-900/30"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const inWindow = dateStr >= START_DATE && dateStr <= END_DATE;
+          const phase = inWindow ? getPhaseForDate(dateStr) : null;
+          const savedBlocks = state.days[dateStr];
+          const studyDone = savedBlocks ? savedBlocks.filter(b => b.subject !== 'Break' && b.done).length : 0;
+          const studyTotal = savedBlocks ? savedBlocks.filter(b => b.subject !== 'Break').length : 0;
+          const isSelected = dateStr === activeDate;
+
+          if (!inWindow) {
+            html += `<div class="h-20 sm:h-24 rounded-xl p-1.5 border border-transparent bg-slate-50/60 dark:bg-slate-900/40 text-slate-300 dark:text-slate-600 text-xs">${d}</div>`;
+          } else {
+            const sfg = getSfgForDate(dateStr, state.sfgLagEnabled !== false);
+            html += `<button data-cal-date="${dateStr}" class="h-20 sm:h-24 rounded-xl p-1.5 sm:p-2 border text-left flex flex-col justify-between transition ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-500/10' : 'border-slate-200 dark:border-slate-800 hover:border-indigo-400 bg-white dark:bg-slate-900'}">
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs font-bold">${d}</span>
+                <div class="flex items-center gap-1">
+                  ${sfg ? `<span class="text-[9px] font-bold px-1 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">SFG#${sfg.no}</span>` : ''}
+                  ${studyDone > 0 ? `<span class="w-2 h-2 rounded-full bg-emerald-500" title="${studyDone}/${studyTotal} done"></span>` : ''}
+                </div>
+              </div>
+              <div class="space-y-1 w-full">
+                ${phase ? `<div class="text-[9px] sm:text-[10px] font-semibold text-white ${phase.color} px-1.5 py-0.5 rounded truncate">${escapeHtml(phase.subject)}</div>` : ''}
+                ${GEO_DAILY_MAP[dateStr] ? `<div class="hidden sm:block text-[9px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(GEO_DAILY_MAP[dateStr].split(':')[0])}</div>` : ''}
+              </div>
+            </button>`;
+          }
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll('[data-cal-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeDate = btn.dataset.calDate;
+            switchTab('today');
+          });
+        });
+      }
+
+      // Render Phases View
+      function renderPhases() {
+        const container = document.getElementById('phases-list');
+        container.innerHTML = state.phases.map((p, idx) => `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-3 h-3 rounded-full ${p.color} shrink-0"></span>
+                <input data-phase-field="name" data-phase-idx="${idx}" value="${escapeHtml(p.name)}" class="text-sm font-bold bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none truncate w-full" />
+              </div>
+              <button data-export-phase="${p.id}" class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300">.ics</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Prelims Subject</label>
+                <input data-phase-field="subject" data-phase-idx="${idx}" value="${escapeHtml(p.subject)}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Start Date</label>
+                <input data-phase-field="start" data-phase-idx="${idx}" type="date" value="${p.start}" min="2026-12-24" max="2027-03-31" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">End Date</label>
+                <input data-phase-field="end" data-phase-idx="${idx}" type="date" value="${p.end}" min="2026-12-24" max="2027-03-31" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1" />
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-phase-field]').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const idx = Number(e.target.dataset.phaseIdx);
+            const field = e.target.dataset.phaseField;
+            state.phases[idx][field] = e.target.value;
+            saveState();
+            showToast('Phase updated & synced across calendar.');
+          });
+        });
+
+        container.querySelectorAll('[data-export-phase]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.phases.find(x => x.id === btn.dataset.exportPhase);
+            if (p) exportPhaseIcs(p);
+          });
+        });
+      }
+
+      // Render Mistake Book
+      function renderMistakes() {
+        const filter = document.getElementById('mistake-filter').value;
+        const items = filter === 'ALL' ? state.mistakes : state.mistakes.filter(m => m.subject === filter);
+        const list = document.getElementById('mistakes-list');
+        if (!items.length) {
+          list.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No mistakes logged for this filter yet.</div>`;
+          return;
+        }
+        list.innerHTML = items.map(m => `
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${m.resolved ? 'opacity-60' : ''}">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" data-mistake-toggle="${m.id}" ${m.resolved ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <div>
+                <div class="text-sm font-medium ${m.resolved ? 'line-through' : ''}">${escapeHtml(m.topic)}</div>
+                <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">${escapeHtml(m.subject)}</span>
+                  <button data-jump-date="${m.targetDate}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Revise on ${m.targetDate}</button>
+                </div>
+              </div>
+            </div>
+            <button data-mistake-del="${m.id}" class="self-end sm:self-center text-xs font-semibold text-rose-500 hover:underline">Delete</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-mistake-toggle]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const m = state.mistakes.find(x => x.id === e.target.dataset.mistakeToggle);
+            if (m) { m.resolved = e.target.checked; saveState(); renderMistakes(); }
+          });
+        });
+        list.querySelectorAll('[data-mistake-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mistakes = state.mistakes.filter(x => x.id !== btn.dataset.mistakeDel);
+            saveState();
+            renderMistakes();
+          });
+        });
+        list.querySelectorAll('[data-jump-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeDate = btn.dataset.jumpDate;
+            switchTab('today');
+          });
+        });
+      }
+
+      // Render Analytics
+      function renderAnalytics() {
+        const totals = { Prelims: 0, Sociology: 0, CA: 0, SSB: 0, Recall: 0 };
+        let grandTotal = 0;
+        let activeDays = 0;
+
+        Object.values(state.days).forEach(blocks => {
+          let dayHasDone = false;
+          blocks.forEach(b => {
+            if (b.subject !== 'Break' && b.done) {
+              const h = calcDurationHours(b.start, b.end);
+              totals[b.subject] = (totals[b.subject] || 0) + h;
+              grandTotal += h;
+              dayHasDone = true;
+            }
+          });
+          if (dayHasDone) activeDays++;
+        });
+
+        const resolved = state.mistakes.filter(m => m.resolved).length;
+        document.getElementById('stat-total-completed-hours').textContent = `${grandTotal.toFixed(1)} hrs`;
+        document.getElementById('stat-active-days').textContent = `${activeDays} / 98`;
+        document.getElementById('stat-mistakes-resolved').textContent = `${resolved} / ${state.mistakes.length}`;
+
+        const maxVal = Math.max(10, ...Object.values(totals));
+        document.getElementById('analytics-bars').innerHTML = Object.entries(totals).map(([subj, hrs]) => {
+          const pct = Math.min(100, Math.round((hrs / maxVal) * 100));
+          const st = SUBJECT_STYLES[subj] || SUBJECT_STYLES.Prelims;
+          return `<div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>${subj}</span>
+              <span class="tabular-nums">${hrs.toFixed(1)} hrs</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${st.bar} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      // ================= SUPABASE SYNC & FRIEND CHALLENGE =================
+      let supaClient = null;
+      let challengeRows = [];
+
+      function getMySummaryStats() {
+        const totals = { Prelims: 0, Sociology: 0, CA: 0, SSB: 0, Recall: 0 };
+        let grandTotal = 0;
+        let activeDays = 0;
+        Object.values(state.days).forEach(blocks => {
+          let dayHasDone = false;
+          blocks.forEach(b => {
+            if (b.subject !== 'Break' && b.done) {
+              const h = calcDurationHours(b.start, b.end);
+              totals[b.subject] = (totals[b.subject] || 0) + h;
+              grandTotal += h;
+              dayHasDone = true;
+            }
+          });
+          if (dayHasDone) activeDays++;
+        });
+        const todayBlocks = ensureDayBlocks(activeDate).filter(b => b.subject !== 'Break');
+        const todayDone = todayBlocks.filter(b => b.done).length;
+        const todayPct = todayBlocks.length ? Math.round((todayDone / todayBlocks.length) * 100) : 0;
+        const mistakesResolved = state.mistakes.filter(m => m.resolved).length;
+        return {
+          total_hours: Number(grandTotal.toFixed(1)),
+          today_pct: todayPct,
+          active_days: activeDays,
+          mistakes_resolved: mistakesResolved,
+          today_date: activeDate,
+          subject_hours: totals
+        };
+      }
+
+      function initSupaClient() {
+        const cfg = state.supabase || {};
+        if (!cfg.url || !cfg.key || !window.supabase) {
+          supaClient = null;
+          return null;
+        }
+        try {
+          supaClient = window.supabase.createClient(cfg.url, cfg.key);
+          return supaClient;
+        } catch (err) {
+          console.error('Supabase init error:', err);
+          supaClient = null;
+          return null;
+        }
+      }
+
+      async function syncWithSupabase(silent = false) {
+        const cfg = state.supabase || {};
+        const client = supaClient || initSupaClient();
+        const badge = document.getElementById('supa-status-badge');
+        if (!client || !cfg.room || !cfg.name) {
+          if (!silent) showToast('Enter Supabase URL, Key, Room Code & Name first.', 'error');
+          return;
+        }
+        try {
+          const stats = getMySummaryStats();
+          const payload = {
+            room_code: cfg.room.trim(),
+            member_name: cfg.name.trim(),
+            ...stats,
+            updated_at: new Date().toISOString()
+          };
+          const { error: upsertErr } = await client
+            .from('study_challenge')
+            .upsert(payload, { onConflict: 'room_code,member_name' });
+          if (upsertErr) throw upsertErr;
+
+          const { data, error: fetchErr } = await client
+            .from('study_challenge')
+            .select('*')
+            .eq('room_code', cfg.room.trim())
+            .order('total_hours', { ascending: false });
+          if (fetchErr) throw fetchErr;
+
+          challengeRows = data || [];
+          state.supabase.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          saveState();
+          badge.textContent = `Connected · ${cfg.room}`;
+          badge.className = 'self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300';
+          if (activeTab === 'challenge') renderChallengeLeaderboard();
+          if (!silent) showToast('Synced with Supabase & refreshed leaderboard!');
+        } catch (err) {
+          console.error('Supabase sync error:', err);
+          badge.textContent = 'Sync Error';
+          badge.className = 'self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300';
+          if (!silent) showToast(`Supabase error: ${err.message || 'Check SQL & keys'}`, 'error');
+        }
+      }
+
+      function renderChallengeLeaderboard() {
+        const container = document.getElementById('challenge-leaderboard');
+        const cfg = state.supabase || {};
+        document.getElementById('challenge-room-label').textContent = cfg.room
+          ? `Room: ${cfg.room} · Ranked by total completed hours`
+          : 'Connect Supabase above to compare with your friend in real time.';
+        document.getElementById('supa-last-sync').textContent = cfg.lastSync ? `Last sync: ${cfg.lastSync}` : '';
+
+        if (!challengeRows.length) {
+          const me = getMySummaryStats();
+          container.innerHTML = `<div class="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-500/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold">${escapeHtml(cfg.name || 'You')} (Local Preview)</span>
+              <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">${me.total_hours} hrs</span>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Today: ${me.today_pct}% · Active Days: ${me.active_days} · Mistakes Resolved: ${me.mistakes_resolved}</div>
+          </div>`;
+          return;
+        }
+
+        container.innerHTML = challengeRows.map((row, idx) => {
+          const isMe = cfg.name && row.member_name.toLowerCase() === cfg.name.trim().toLowerCase();
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : `#${idx + 1}`;
+          const subj = row.subject_hours || {};
+          return `<div class="p-4 rounded-2xl border ${isMe ? 'border-indigo-500/60 bg-indigo-50/40 dark:bg-indigo-500/10' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-lg">${medal}</span>
+                <span class="text-sm font-bold truncate">${escapeHtml(row.member_name)} ${isMe ? '(You)' : ''}</span>
+              </div>
+              <span class="text-sm font-extrabold tabular-nums text-indigo-600 dark:text-indigo-400">${Number(row.total_hours || 0).toFixed(1)} hrs</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <div class="font-extrabold text-sm">${row.today_pct || 0}%</div>
+                <div class="text-slate-500">Today</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <div class="font-extrabold text-sm">${row.active_days || 0}</div>
+                <div class="text-slate-500">Active Days</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <div class="font-extrabold text-sm">${row.mistakes_resolved || 0}</div>
+                <div class="text-slate-500">Mistakes</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+              <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300">Prelims: ${Number(subj.Prelims || 0).toFixed(1)}h</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">Soc: ${Number(subj.Sociology || 0).toFixed(1)}h</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">CA: ${Number(subj.CA || 0).toFixed(1)}h</span>
+              <span class="px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-500/20 dark:text-fuchsia-300">SSB: ${Number(subj.SSB || 0).toFixed(1)}h</span>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderChallenge() {
+        const cfg = state.supabase || {};
+        document.getElementById('supa-url').value = cfg.url || '';
+        document.getElementById('supa-key').value = cfg.key || '';
+        document.getElementById('supa-room').value = cfg.room || '';
+        document.getElementById('supa-name').value = cfg.name || '';
+        document.getElementById('supa-auto-sync').checked = Boolean(cfg.autoSync);
+        renderChallengeLeaderboard();
+      }
+        modal.classList.remove('hidden');
+      }
+
+      function closeEditModal() {
+        document.getElementById('modal-edit-block').classList.add('hidden');
+      }
+
+      // Google Calendar Link & .ICS Export
+      function toIcsStamp(dateStr, hhmm) {
+        return dateStr.replace(/-/g, '') + 'T' + hhmm.replace(':', '') + '00';
+      }
+
+      function buildGoogleCalUrl(dateStr, b) {
+        const dates = `${toIcsStamp(dateStr, b.start)}/${toIcsStamp(dateStr, b.end)}`;
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: b.title,
+          dates,
+          details: b.notes || `PAILOT UPSC Study Portal (${b.subject})`
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportDayIcs(dateStr) {
+        const blocks = ensureDayBlocks(dateStr).filter(b => b.subject !== 'Break');
+        let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//PAILOT UPSC Portal//EN\r\n';
+        blocks.forEach(b => {
+          ics += 'BEGIN:VEVENT\r\n';
+          ics += `UID:${b.id}@pailot-upsc\r\n`;
+          ics += `DTSTART:${toIcsStamp(dateStr, b.start)}\r\n`;
+          ics += `DTEND:${toIcsStamp(dateStr, b.end)}\r\n`;
+          ics += `SUMMARY:${b.title.replace(/\n/g, ' ')}\r\n`;
+          ics += `DESCRIPTION:${(b.notes || '').replace(/\n/g, ' ')}\r\n`;
+          ics += 'END:VEVENT\r\n';
+        });
+        ics += 'END:VCALENDAR\r\n';
+        downloadFile(`pailot-study-${dateStr}.ics`, ics, 'text/calendar');
+        showToast(`Exported ${dateStr} to .ics`);
+      }
+
+      function exportPhaseIcs(phase) {
+        let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//PAILOT UPSC Portal//EN\r\n';
+        let cur = new Date(phase.start + 'T00:00:00');
+        const end = new Date(phase.end + 'T00:00:00');
+        while (cur <= end) {
+          const ds = cur.toISOString().slice(0, 10);
+          ensureDayBlocks(ds).filter(b => b.subject !== 'Break').forEach(b => {
+            ics += 'BEGIN:VEVENT\r\n';
+            ics += `UID:${b.id}@pailot-upsc\r\n`;
+            ics += `DTSTART:${toIcsStamp(ds, b.start)}\r\n`;
+            ics += `DTEND:${toIcsStamp(ds, b.end)}\r\n`;
+            ics += `SUMMARY:${b.title.replace(/\n/g, ' ')}\r\n`;
+            ics += `DESCRIPTION:${(b.notes || '').replace(/\n/g, ' ')}\r\n`;
+            ics += 'END:VEVENT\r\n';
+          });
+          cur.setDate(cur.getDate() + 1);
+        }
+        ics += 'END:VCALENDAR\r\n';
+        downloadFile(`pailot-phase-${phase.id}.ics`, ics, 'text/calendar');
+        showToast(`Exported ${phase.name} to .ics`);
+      }
+
+      // Focus Timer
+      function updateTimerDisplay() {
+        const m = Math.floor(timerRemainingSec / 60);
+        const s = timerRemainingSec % 60;
+        document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        document.getElementById('timer-edit-mins').value = String(m);
+        document.getElementById('timer-edit-secs').value = String(s).padStart(2, '0');
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.querySelectorAll('.month-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeMonth = btn.dataset.month;
+            renderCalendar();
+          });
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          saveState();
+        });
+
+        document.getElementById('input-active-date').addEventListener('change', (e) => {
+          if (e.target.value >= START_DATE && e.target.value <= END_DATE) {
+            activeDate = e.target.value;
+            renderToday();
+          }
+        });
+
+        document.getElementById('btn-prev-day').addEventListener('click', () => {
+          const d = new Date(activeDate + 'T00:00:00');
+          d.setDate(d.getDate() - 1);
+          const ds = d.toISOString().slice(0, 10);
+          if (ds >= START_DATE) { activeDate = ds; renderToday(); }
+        });
+
+        document.getElementById('btn-next-day').addEventListener('click', () => {
+          const d = new Date(activeDate + 'T00:00:00');
+          d.setDate(d.getDate() + 1);
+          const ds = d.toISOString().slice(0, 10);
+          if (ds <= END_DATE) { activeDate = ds; renderToday(); }
+        });
+
+        document.getElementById('btn-add-block').addEventListener('click', () => openEditModal(null));
+        document.getElementById('btn-close-modal').addEventListener('click', closeEditModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', closeEditModal);
+
+        document.getElementById('form-edit-block').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const blocks = ensureDayBlocks(activeDate);
+          const id = document.getElementById('edit-block-id').value;
+          const payload = {
+            start: document.getElementById('edit-start').value,
+            end: document.getElementById('edit-end').value,
+            title: document.getElementById('edit-title').value.trim(),
+            subject: document.getElementById('edit-subject').value,
+            notes: document.getElementById('edit-notes').value.trim()
+          };
+          if (id) {
+            const blk = blocks.find(b => b.id === id);
+            if (blk) Object.assign(blk, payload);
+          } else {
+            blocks.push({ id: `${activeDate}-${Date.now()}`, ...payload, done: false });
+          }
+          saveState();
+          closeEditModal();
+          renderToday();
+          showToast('Block saved.');
+        });
+
+        document.getElementById('btn-delete-block').addEventListener('click', () => {
+          const id = document.getElementById('edit-block-id').value;
+          if (!id) return;
+          state.days[activeDate] = ensureDayBlocks(activeDate).filter(b => b.id !== id);
+          saveState();
+          closeEditModal();
+          renderToday();
+          showToast('Block deleted.');
+        });
+
+        document.getElementById('btn-reset-day').addEventListener('click', () => {
+          state.days[activeDate] = buildDefaultBlocksForDate(activeDate);
+          saveState();
+          renderToday();
+          showToast('Day reset to balanced template.');
+        });
+
+        document.getElementById('btn-export-day-ics').addEventListener('click', () => exportDayIcs(activeDate));
+        document.getElementById('btn-export-ics-header').addEventListener('click', () => exportDayIcs(activeDate));
+
+        // SFG 1-Day Lag Toggle
+        document.getElementById('toggle-sfg-lag').addEventListener('change', (e) => {
+          state.sfgLagEnabled = e.target.checked;
+          // Refresh default block 1 title if not manually customized
+          const blocks = ensureDayBlocks(activeDate);
+          const b1 = blocks.find(b => b.id === `${activeDate}-b1`);
+          if (b1) {
+            const sfg = getSfgForDate(activeDate, state.sfgLagEnabled);
+            b1.title = sfg ? `SFG #${sfg.no} [${sfg.code}] · ${sfg.subject} (${state.sfgLagEnabled ? '1d Lag' : 'Direct'})` : 'SFG Morning Test / Error Audit';
+            b1.notes = sfg ? `PDF Date: ${sfg.date} → Attempted ${activeDate} · ${sfg.syllabus}` : 'OMR drill & error tagging';
+          }
+          saveState();
+          renderToday();
+          showToast(state.sfgLagEnabled ? 'SFG 1-day lag enabled.' : 'SFG direct mode enabled.');
+        });
+
+        // Self-Reflection auto-save, Markdown export & Print
+        document.getElementById('accountability-sheet').addEventListener('input', saveReflectionFromUI);
+        document.getElementById('accountability-sheet').addEventListener('change', saveReflectionFromUI);
+
+        document.getElementById('btn-print-reflection').addEventListener('click', () => {
+          window.print();
+        });
+
+        document.getElementById('btn-export-reflection-md').addEventListener('click', () => {
+          saveReflectionFromUI();
+          const r = state.reflections[activeDate];
+          const md = [
+            `# Daily Accountability Sheet — ${activeDate} (${getWeekday(activeDate)})`,
+            '',
+            '## 1. Goals for Today',
+            ...r.goals.map((g, i) => `- Goal ${i + 1}: ${g || '—'}`),
+            '',
+            '## 2. Daily Self-Reflection',
+            `- **What went well today?** ${r.wentWell || '—'} (*Win Tag: ${r.winTag}*)`,
+            `- **#1 Leak / Distraction & Fix:** ${r.leakFix || '—'}`,
+            `- **Target Completion:** ${r.completionPct}%`,
+            `- **SFG / OMR Accuracy Note:** ${r.sfgNote || '—'}`,
+            `- **Split & Breaks Check:** ${r.splitCheck}`,
+            `- **Teach Aloud Without Notes:** ${r.teachAloud || '—'}`,
+            `- **Notes:** ${r.notes || '—'}`
+          ].join('\n');
+          downloadFile(`accountability-${activeDate}.md`, md, 'text/markdown');
+          showToast('Exported reflection as Markdown.');
+        });
+
+        // Bulk Shift Prelims Subject
+        document.getElementById('btn-bulk-apply').addEventListener('click', () => {
+          const start = document.getElementById('bulk-start-date').value;
+          const end = document.getElementById('bulk-end-date').value;
+          const subj = document.getElementById('bulk-subject-name').value.trim();
+          if (!subj || start > end) {
+            showToast('Enter a valid subject and date range.', 'error');
+            return;
+          }
+          // Update or add a phase covering this range
+          state.phases.push({
+            id: `p-${Date.now()}`,
+            name: `Custom · ${subj}`,
+            subject: subj,
+            start,
+            end,
+            color: PHASE_COLORS[state.phases.length % PHASE_COLORS.length]
+          });
+          // Update uncompleted Prelims blocks in range
+          let cur = new Date(start + 'T00:00:00');
+          const endD = new Date(end + 'T00:00:00');
+          while (cur <= endD) {
+            const ds = cur.toISOString().slice(0, 10);
+            if (state.days[ds]) {
+              state.days[ds].forEach(b => {
+                if (b.subject === 'Prelims' && b.title.includes('Static')) {
+                  b.title = `${subj} Static & Post-SFG Analysis`;
+                }
+              });
+            }
+            cur.setDate(cur.getDate() + 1);
+          }
+          saveState();
+          renderPhases();
+          showToast(`Applied "${subj}" (${start} to ${end}).`);
+        });
+
+        // Mistake Book
+        document.getElementById('form-mistake').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const topic = document.getElementById('mistake-topic').value.trim();
+          if (!topic) return;
+          state.mistakes.unshift({
+            id: `m-${Date.now()}`,
+            topic,
+            subject: document.getElementById('mistake-subject').value,
+            targetDate: document.getElementById('mistake-date').value,
+            resolved: false
+          });
+          document.getElementById('mistake-topic').value = '';
+          saveState();
+          renderMistakes();
+          showToast('Mistake logged & linked to revision day.');
+        });
+        document.getElementById('mistake-filter').addEventListener('change', renderMistakes);
+
+        // JSON Backup & Restore
+        document.getElementById('btn-backup').addEventListener('click', () => {
+          downloadFile(`pailot-upsc-backup-${activeDate}.json`, JSON.stringify(state, null, 2), 'application/json');
+          showToast('JSON backup downloaded.');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (parsed && parsed.phases && parsed.days) {
+                state = parsed;
+                saveState();
+                applyTheme();
+                switchTab(activeTab);
+                showToast('Backup restored successfully.');
+              } else {
+                showToast('Invalid backup file.', 'error');
+              }
+            } catch (err) {
+              showToast('Could not parse JSON backup.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Timer controls
+        document.getElementById('btn-timer-custom-toggle').addEventListener('click', () => {
+          document.getElementById('timer-custom-panel').classList.toggle('hidden');
+        });
+
+        document.getElementById('timer-display').addEventListener('click', () => {
+          document.getElementById('timer-custom-panel').classList.remove('hidden');
+          document.getElementById('timer-edit-mins').focus();
+        });
+
+        document.getElementById('btn-timer-apply-custom').addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          const mins = Math.max(0, Math.min(300, Number(document.getElementById('timer-edit-mins').value || 0)));
+          const secs = Math.max(0, Math.min(59, Number(document.getElementById('timer-edit-secs').value || 0)));
+          timerRemainingSec = mins * 60 + secs;
+          document.getElementById('btn-timer-start').textContent = 'Start';
+          document.getElementById('timer-label').textContent = `Custom timer set (${mins}m ${secs}s)`;
+          updateTimerDisplay();
+        });
+
+        document.querySelectorAll('.timer-step').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const delta = Number(btn.dataset.stepMins) * 60;
+            timerRemainingSec = Math.max(0, timerRemainingSec + delta);
+            updateTimerDisplay();
+          });
+        });
+
+        document.getElementById('timer-block-select').addEventListener('change', (e) => {
+          const opt = e.target.selectedOptions[0];
+          if (opt && opt.dataset.mins) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerRemainingSec = Number(opt.dataset.mins) * 60;
+            document.getElementById('btn-timer-start').textContent = 'Start';
+            document.getElementById('timer-label').textContent = opt.textContent;
+            updateTimerDisplay();
+          }
+        });
+
+        document.querySelectorAll('.timer-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerRemainingSec = Number(btn.dataset.timerMins) * 60;
+            document.getElementById('btn-timer-start').textContent = 'Start';
+            document.getElementById('timer-label').textContent = 'Ready for next block';
+            updateTimerDisplay();
+          });
+        });
+
+        document.getElementById('btn-timer-start').addEventListener('click', () => {
+          const btn = document.getElementById('btn-timer-start');
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Resume';
+          } else {
+            btn.textContent = 'Pause';
+            timerInterval = setInterval(() => {
+              if (timerRemainingSec > 0) {
+                timerRemainingSec--;
+                updateTimerDisplay();
+              } else {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Start';
+                showToast('Focus session complete! Take a quick breather.');
+              }
+            }, 1000);
+          }
+        });
+
+        document.getElementById('btn-timer-reset').addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerRemainingSec = 50 * 60;
+          document.getElementById('btn-timer-start').textContent = 'Start';
+          updateTimerDisplay();
+        });
+
+        // Supabase Challenge Bindings
+        document.getElementById('form-supa-config').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.supabase = {
+            ...(state.supabase || {}),
+            url: document.getElementById('supa-url').value.trim(),
+            key: document.getElementById('supa-key').value.trim(),
+            room: document.getElementById('supa-room').value.trim(),
+            name: document.getElementById('supa-name').value.trim(),
+            autoSync: document.getElementById('supa-auto-sync').checked
+          };
+          saveState();
+          initSupaClient();
+          syncWithSupabase(false);
+        });
+
+        document.getElementById('btn-supa-sync').addEventListener('click', () => syncWithSupabase(false));
+
+        document.getElementById('supa-auto-sync').addEventListener('change', (e) => {
+          state.supabase = state.supabase || {};
+          state.supabase.autoSync = e.target.checked;
+          saveState();
+        });
+
+        document.getElementById('btn-supa-copy-sql').addEventListener('click', () => {
+          const sqlText = document.getElementById('supa-sql-snippet').textContent;
+          const ta = document.createElement('textarea');
+          ta.value = sqlText;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Setup SQL copied to clipboard!');
+          } catch (err) {
+            showToast('Could not copy automatically—expand & copy below.', 'error');
+          }
+          document.body.removeChild(ta);
+        });
+      }
+
+      // Initialize
+      applyTheme();
+      bindEvents();
+      switchTab('today');
+      updateTimerDisplay();
+    })();
+  </script>
+</body>
+</html>
