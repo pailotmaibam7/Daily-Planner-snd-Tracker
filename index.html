@@ -125,21 +125,9 @@
               Enter Pailot 2027 Smart Test Workspace
             </button>
 
-            <div class="space-y-2 pt-1">
-              <button id="btn-toggle-gh-reg" type="button" class="w-full rounded-xl border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 font-semibold py-2.5 text-xs transition">
-                Register New User (GitHub Issue + Copyable JSON)
-              </button>
-              <div id="gh-reg-panel" class="hidden rounded-xl border border-slate-700 bg-surface-elevated p-3 space-y-2 text-xs">
-                <input id="gh-reg-name" type="text" placeholder="Display Name" class="w-full rounded-lg bg-surface-card border border-slate-700 px-3 py-1.5" />
-                <input id="gh-reg-user" type="text" placeholder="Username (lowercase)" class="w-full rounded-lg bg-surface-card border border-slate-700 px-3 py-1.5" />
-                <input id="gh-reg-pass" type="password" placeholder="Password (min 6 chars)" class="w-full rounded-lg bg-surface-card border border-slate-700 px-3 py-1.5" />
-                <div class="flex gap-2">
-                  <button id="gh-reg-open-issue" type="button" class="flex-1 rounded-lg bg-amber-500 text-slate-950 font-bold py-1.5">Open GitHub Issue</button>
-                  <button id="gh-reg-copy-json" type="button" class="rounded-lg bg-slate-800 px-3 py-1.5 font-semibold">Copy JSON</button>
-                </div>
-                <pre id="gh-reg-json-preview" class="hidden text-[10px] overflow-x-auto bg-surface-card p-2 rounded border border-slate-800"></pre>
-              </div>
-            </div>
+            <button id="btn-gateway-friend" type="button" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-surface-elevated font-semibold py-2.5 text-sm transition">
+              Enter as Passive Friend (Uses Password Above)
+            </button>
           </form>
         </div>
 
@@ -453,7 +441,6 @@
           </form>
 
           <div id="challenge-leaderboard" class="space-y-2.5 pt-2"></div>
-          <div class="rounded-xl bg-surface-elevated border border-slate-800 p-4 space-y-3 mt-3"><div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-bold text-indigo-300">Approved Users Roster (GitHub users.json)</h3><div class="flex items-center gap-2"><button id="btn-refresh-gh-roster-planner" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Refresh from GitHub</button><a href="https://github.com/pailotmaibam7/upsc-portal-auth/issues?q=is%3Aissue+is%3Aopen+label%3Aaccess-request" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold">Pending Queue ↗</a></div></div><div id="planner-gh-roster-wrap" class="overflow-x-auto text-xs"></div></div>
 
           <div id="admin-cloud-password-box" class="admin-only rounded-xl bg-surface-elevated border border-amber-500/30 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -545,108 +532,6 @@ create policy "Allow room read/write" on public.study_challenge for all to anon,
         friendPass: 'LovelyFriend'
       };
       const AUTH_ROW_ID = 'auth_credentials_v1';
-
-    // ---------- SHARED GITHUB ROSTER AUTH (SINGLE SOURCE OF TRUTH + SAFE ADMIN RECOVERY) ----------
-    const GH_AUTH_CFG = {
-      owner: 'pailotmaibam7',
-      repo: 'upsc-portal-auth',
-      branch: 'main'
-    };
-    const GH_ROSTER_CACHE_KEY = 'pm_gh_roster_cache_v1';
-    const ADMIN_DEFAULT_HASH = 'b0bd6722c00d26f1b3db6efda2ac5a0ba9778829dae5fde2e5bcdb2c44dc16b8';
-
-    function ghRosterUrl() {
-      return `https://raw.githubusercontent.com/${GH_AUTH_CFG.owner}/${GH_AUTH_CFG.repo}/${GH_AUTH_CFG.branch}/users.json?v=${Date.now()}`;
-    }
-    function ghIssuesQueueUrl() {
-      return `https://github.com/${GH_AUTH_CFG.owner}/${GH_AUTH_CFG.repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aaccess-request`;
-    }
-    function ghBuildIssueUrl({ username, label, portal, hash }) {
-      const title = encodeURIComponent(`[Access Request] ${username} (${portal})`);
-      const body = encodeURIComponent(
-        `### Username (lowercase, no spaces)\n${username}\n\n` +
-        `### Display Name\n${label}\n\n` +
-        `### Portal Requested\n${portal}\n\n` +
-        `### SHA-256 Password Hash (auto-filled by portal)\n${hash}\n`
-      );
-      return `https://github.com/${GH_AUTH_CFG.owner}/${GH_AUTH_CFG.repo}/issues/new?template=user-access.yml&labels=access-request&title=${title}&body=${body}`;
-    }
-    function defaultAdminOnlyRoster() {
-      return {
-        pailotmaibam7: {
-          username: 'pailotmaibam7',
-          label: 'Pailot Maibam',
-          role: 'admin',
-          portals: ['prelims', 'sfg', 'planner'],
-          hash: ADMIN_DEFAULT_HASH,
-          grantedAt: '2026-12-24'
-        }
-      };
-    }
-    async function ghSha256(text) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-    function readCachedGhRoster() {
-      try {
-        const raw = localStorage.getItem(GH_ROSTER_CACHE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (parsed && parsed.users && typeof parsed.users === 'object') {
-          return { users: parsed.users, fetchedAt: parsed.fetchedAt || '' };
-        }
-      } catch {}
-      return { users: defaultAdminOnlyRoster(), fetchedAt: '' };
-    }
-    async function fetchGhRoster(force = false) {
-      const cached = readCachedGhRoster();
-      try {
-        const res = await fetch(ghRosterUrl(), { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const users = (json && json.users && typeof json.users === 'object') ? json.users : {};
-        const fallbackAdmin = defaultAdminOnlyRoster().pailotmaibam7;
-        users.pailotmaibam7 = Object.assign({}, fallbackAdmin, users.pailotmaibam7 || {}, { role: 'admin' });
-        const payload = { users, fetchedAt: new Date().toISOString(), offlineFallback: false };
-        try { localStorage.setItem(GH_ROSTER_CACHE_KEY, JSON.stringify(payload)); } catch {}
-        return payload;
-      } catch (e) {
-        const fallbackUsers = Object.assign({}, defaultAdminOnlyRoster(), cached.users || {});
-        fallbackUsers.pailotmaibam7 = Object.assign({}, defaultAdminOnlyRoster().pailotmaibam7, fallbackUsers.pailotmaibam7 || {}, { role: 'admin' });
-        return {
-          users: fallbackUsers,
-          fetchedAt: cached.fetchedAt || '',
-          offlineFallback: true,
-          error: e.message || String(e)
-        };
-      }
-    }
-    function userHasPortalAccess(userObj, portalKey) {
-      if (!userObj) return false;
-      if (userObj.role === 'admin') return true;
-      const portals = Array.isArray(userObj.portals) ? userObj.portals.map((p) => String(p).toLowerCase()) : ['all'];
-      return portals.includes('all') || portals.includes(String(portalKey).toLowerCase());
-    }
-    function renderGhRosterTableHtml(usersObj) {
-      const list = Object.values(usersObj || {});
-      if (!list.length) return '<div style="font-size:12.5px;color:var(--muted);">No approved users in roster.</div>';
-      return `<table class="tbl"><thead><tr><th>Username</th><th>Display Name</th><th>Role</th><th>Portals</th><th>Granted</th></tr></thead><tbody>` +
-        list.map((u) => `<tr><td><code>@${String(u.username || '')}</code></td><td>${String(u.label || '')}</td><td>${String(u.role || 'user')}</td><td>${Array.isArray(u.portals) ? u.portals.join(', ') : 'all'}</td><td>${String(u.grantedAt || '—')}</td></tr>`).join('') +
-        `</tbody></table>`;
-    }
-    function buildRosterEntryJson({ username, label, portal, hash }) {
-      const portals = portal === 'all' ? ['prelims', 'sfg', 'planner'] : [portal];
-      return JSON.stringify({
-        [username]: {
-          username,
-          label,
-          role: 'user',
-          portals,
-          hash,
-          grantedAt: new Date().toISOString().slice(0, 10)
-        }
-      }, null, 2);
-    }
-
 
       const SFG_TESTS = [
         { code: '421101', no: 1, subject: 'Polity', syllabus: 'Basic Concepts, Constitution & Preamble' },
@@ -1471,57 +1356,39 @@ create policy "Allow room read/write" on public.study_challenge for all to anon,
 
       async function handleGatewayAuth(user, pass, forceFriend = false) {
         const errEl = document.getElementById('gateway-error');
-        const u = (user || '').trim().toLowerCase();
+        const u = (user || '').trim();
         const p = pass || '';
-        const roster = await fetchGhRoster(true);
-        const users = roster.users || {};
-        const account = users[u];
-        const passHash = await ghSha256(p);
-        const isAdminFallback = (u === 'pailotmaibam7' && passHash === ADMIN_DEFAULT_HASH);
-        if ((account && userHasPortalAccess(account, 'planner') && account.hash === passHash) || isAdminFallback) {
-          state.role = (account?.role === 'admin' || isAdminFallback) ? 'admin' : 'user';
-          state.friendName = account?.label || 'Pailot Maibam';
+        await pullCloudAuth(true);
+
+        if (!forceFriend && u === AUTH_CONFIG.adminUser && p === activeAdminPass()) {
+          state.role = 'admin';
           saveState();
           isAuthenticated = true;
           errEl.classList.add('hidden');
           applyGatewayLock();
           switchTab('today');
-          showToast(roster.offlineFallback ? 'GitHub roster unreachable; signed in via local admin fallback.' : `Signed in as ${state.friendName} (${state.role}).`);
+          showToast('Welcome back, Admin (pailotmaibam7).');
           scheduleAutoSync();
           return;
         }
-        errEl.textContent = roster.offlineFallback
-          ? 'GitHub roster unreachable; verify pailotmaibam7 credentials or check users.json.'
-          : 'Access denied. Only pailotmaibam7 (admin) and approved users in GitHub users.json with planner access can sign in.';
+
+        if (p === activeFriendPass()) {
+          state.role = 'friend';
+          state.friendName = (u && u !== AUTH_CONFIG.adminUser) ? u : (state.friendName || 'Friend');
+          saveState();
+          isAuthenticated = true;
+          errEl.classList.add('hidden');
+          applyGatewayLock();
+          switchTab('today');
+          showToast(`Entered as Passive Friend (${state.friendName}).`);
+          scheduleAutoSync();
+          return;
+        }
+
+        errEl.textContent = 'Invalid credentials. Admin requires pailotmaibam7 + Admin password; Friend requires valid Friend password.';
         errEl.classList.remove('hidden');
       }
-      async function renderPlannerGhRoster() {
-        const wrap = document.getElementById('planner-gh-roster-wrap');
-        if (!wrap) return;
-        const r = await fetchGhRoster(true);
-        wrap.innerHTML = (r.offlineFallback ? '<div class="mb-2 text-amber-300">GitHub roster unreachable; showing cached/default admin fallback.</div>' : '') + renderGhRosterTableHtml(r.users || {});
-      }
-      document.addEventListener('click', async (e) => {
-        if (!e.target) return;
-        if (e.target.id === 'btn-refresh-gh-roster-planner') renderPlannerGhRoster();
-        if (e.target.id === 'btn-toggle-gh-reg') document.getElementById('gh-reg-panel')?.classList.toggle('hidden');
-        if (e.target.id === 'gh-reg-open-issue' || e.target.id === 'gh-reg-copy-json') {
-          const username = (document.getElementById('gh-reg-user')?.value || '').trim().toLowerCase();
-          const label = (document.getElementById('gh-reg-name')?.value || '').trim();
-          const pass = document.getElementById('gh-reg-pass')?.value || '';
-          if (username.length < 3 || pass.length < 6 || !label) { showToast('Enter name, username (3+ chars), and password (6+ chars).', 'error'); return; }
-          const hash = await ghSha256(pass);
-          const snippet = buildRosterEntryJson({ username, label, portal: 'planner', hash });
-          const pre = document.getElementById('gh-reg-json-preview');
-          if (pre) { pre.textContent = snippet; pre.classList.remove('hidden'); }
-          if (e.target.id === 'gh-reg-copy-json') {
-            navigator.clipboard?.writeText(snippet);
-            showToast('Copied users.json entry.');
-          } else {
-            window.open(ghBuildIssueUrl({ username, label, portal: 'planner', hash }), '_blank', 'noopener');
-          }
-        }
-      });
+
       function bindEvents() {
         // Gateway
         document.getElementById('form-gateway-login').addEventListener('submit', (e) => {
