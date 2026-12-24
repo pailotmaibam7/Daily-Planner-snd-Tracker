@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAILOT UPSC Study Portal · SFG 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: {
+              dark: '#090d1a',
+              card: '#10172a',
+              elevated: '#16203a',
+              light: '#f4f6fb'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-sheet { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface-dark text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-2xl border backdrop-blur-md transition-all"></div>
+
+  <!-- ========================================================= -->
+  <!-- EXCLUSIVE FULL-SCREEN SFG 2027 LOGIN GATEWAY              -->
+  <!-- ========================================================= -->
+  <section id="gateway-screen" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-slate-100 dark:bg-surface-dark">
+    <div class="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-surface-card">
+      <!-- Left Hero Panel -->
+      <div class="lg:col-span-6 relative min-h-[320px] lg:min-h-[580px] flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white overflow-hidden">
+        <img id="gateway-hero-photo" alt="Gateway Photo" class="hidden absolute inset-0 w-full h-full object-cover opacity-45" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-900/50"></div>
+
+        <div class="relative z-10 space-y-3">
+          <div class="inline-flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shadow-lg">PM</div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Pailot Maibam</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">SFG 2027 Portal</h1>
+            </div>
+          </div>
+          <p class="text-sm text-slate-200/90 max-w-md leading-relaxed">
+            Dedicated Level 1 &amp; Level 2 examination workspace with balanced 7:30 AM – 11:00 PM breaks, 1-day lagged SFG tracking, accountability reflection, and live Supabase cloud sync.
+          </p>
+        </div>
+
+        <div class="relative z-10 my-6 rounded-2xl bg-slate-950/75 border border-white/15 backdrop-blur-md p-4 space-y-2.5 text-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300">Morning Sharp Slot</span>
+            <span class="font-semibold text-emerald-400 tabular-nums">07:30 – 08:30 AM</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300">Night Penalty Slot</span>
+            <span class="font-semibold text-amber-400 tabular-nums">10:00 – 11:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300">Level 1 Schedule</span>
+            <span class="font-semibold text-sky-400">44 Tests (Dec–Feb · 1d Lag)</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/20 px-3.5 py-2 text-xs font-semibold transition">
+            <span>Set Gateway Photo</span>
+            <input id="input-gateway-photo" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="btn-gateway-theme" type="button" class="rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/20 px-3.5 py-2 text-xs font-semibold transition">
+            Light / Dark
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Auth & Live Rotating Facts Panel -->
+      <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-between bg-white dark:bg-surface-card text-slate-900 dark:text-slate-100">
+        <div class="space-y-6">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold tracking-tight">Pailot Maibam</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Sign in with Admin or Registered Friend credentials to unlock the portal.
+              </p>
+            </div>
+            <span class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold bg-rose-500/15 text-rose-500 border border-rose-500/30">
+              Gateway Locked
+            </span>
+          </div>
+
+          <form id="form-gateway-login" class="space-y-4">
+            <div>
+              <label for="gateway-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                Username
+              </label>
+              <input id="gateway-username" type="text" value="pailotmaibam7" required
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-surface-elevated px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="gateway-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                Password
+              </label>
+              <input id="gateway-password" type="password" placeholder="Enter Admin or Friend password" required
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-surface-elevated px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <p id="gateway-error" class="hidden text-xs font-medium text-rose-500"></p>
+
+            <button type="submit" class="w-full rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white font-semibold py-3 text-sm transition shadow-lg">
+              Enter Pailot 2027 Smart Test Workspace
+            </button>
+
+            <button id="btn-gateway-friend" type="button" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-surface-elevated font-semibold py-2.5 text-sm transition">
+              Enter as Passive Friend (Uses Password Above)
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Rotating Facts Ticker -->
+        <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="fact-badge" class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">
+              Live UPSC / SFG Fact
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-fact-prev" type="button" aria-label="Previous fact" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-surface-elevated">&lt;</button>
+              <button id="btn-fact-pause" type="button" aria-label="Pause or resume rotation" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-surface-elevated">||</button>
+              <button id="btn-fact-next" type="button" aria-label="Next fact" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-surface-elevated">&gt;</button>
+            </div>
+          </div>
+          <p id="fact-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed min-h-[56px]"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MAIN PORTAL SHELL (HIDDEN UNTIL AUTHENTICATED)            -->
+  <!-- ========================================================= -->
+  <div id="portal-shell" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="no-print sticky top-0 z-30 border-b border-slate-800/80 bg-surface-card/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0">PM</div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">PAILOT UPSC Study Portal</h1>
+            <p class="text-xs text-slate-400 truncate">Dec 24, 2026 – Mar 31, 2027 · 98-Day Master Plan</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-1.5" aria-label="Portal sections">
+          <button data-tab="today" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white">Today</button>
+          <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surface-elevated">Calendar</button>
+          <button data-tab="phases" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surface-elevated">Phases</button>
+          <button data-tab="mistakes" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surface-elevated">Mistakes</button>
+          <button data-tab="analytics" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surface-elevated">Analytics</button>
+          <button data-tab="challenge" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surface-elevated">Cloud &amp; Challenge</button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <span id="role-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Admin</span>
+          <span id="sync-pill" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">Local</span>
+          <button id="btn-export-ics" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-elevated hover:bg-slate-700 border border-slate-700">.ICS</button>
+          <button id="btn-theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-elevated hover:bg-slate-700 border border-slate-700">Theme</button>
+          <button id="btn-lock-gateway" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30">Lock</button>
+        </div>
+      </div>
+
+      <!-- Subtle Rotating Fact Strip -->
+      <div class="border-t border-slate-800/70 bg-surface-dark/70 px-4 py-1.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs text-slate-300">
+          <p id="header-fact-strip" class="truncate"></p>
+          <span id="header-sync-status" class="shrink-0 text-[11px] text-slate-400">Auto-sync ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- ==================== TODAY TAB ==================== -->
+      <section id="tab-today" class="tab-panel space-y-6">
+        <!-- Date & Action Bar -->
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="today-phase-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300">Phase 1 · Geography</span>
+              <span id="today-subtopic-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">Geomorphology</span>
+              <span id="today-sfg-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">SFG #3 · 1d Lag</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-prev-day" type="button" class="w-9 h-9 rounded-xl bg-surface-elevated hover:bg-slate-700 font-bold">&lt;</button>
+              <input id="today-date-input" type="date" min="2026-12-24" max="2027-03-31" class="rounded-xl bg-surface-elevated border border-slate-700 px-3 py-1.5 text-sm font-semibold tabular-nums" />
+              <button id="btn-next-day" type="button" class="w-9 h-9 rounded-xl bg-surface-elevated hover:bg-slate-700 font-bold">&gt;</button>
+              <span id="today-weekday" class="text-sm font-medium text-slate-400 ml-1">Thursday</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-add-block" type="button" class="admin-only px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold">+ Add Block</button>
+            <button id="btn-reset-day" type="button" class="admin-only px-3.5 py-2 rounded-xl bg-surface-elevated hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold">Reset to Template</button>
+            <button id="btn-export-day-ics" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold">Export Day (.ics)</button>
+          </div>
+        </div>
+
+        <!-- SFG 1-Day Lag Banner -->
+        <div class="rounded-2xl bg-surface-card border border-amber-500/30 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-bold">SFG 2027 LEVEL 1</span>
+              <span id="sfg-test-title" class="text-sm font-bold text-white">Loading SFG test...</span>
+            </div>
+            <p id="sfg-test-syllabus" class="text-xs text-slate-400"></p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer">
+            <input id="toggle-sfg-lag" type="checkbox" checked class="admin-only rounded accent-indigo-500 w-4 h-4" />
+            <span>1-Day Lag Active</span>
+          </label>
+        </div>
+
+        <!-- Progress + Focus Timer Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Daily Completion Ring -->
+          <div class="lg:col-span-5 rounded-2xl bg-surface-card border border-slate-800 p-5 flex items-center gap-5">
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#1e293b" stroke-width="10" />
+                <circle id="progress-ring-circle" cx="50" cy="50" r="42" fill="none" stroke="#6366f1" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="absolute text-center">
+                <div id="progress-pct" class="text-lg font-extrabold tabular-nums">0%</div>
+                <div class="text-[10px] text-slate-400 uppercase">Done</div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold">Daily Completion</h3>
+              <p id="progress-blocks-text" class="text-xs text-slate-400">0 of 7 study blocks</p>
+              <p id="progress-hours-text" class="text-xs font-semibold text-indigo-300 tabular-nums">12.0h study · 3.5h break</p>
+            </div>
+          </div>
+
+          <!-- Editable Focus Timer -->
+          <div class="lg:col-span-7 rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Focus Timer</span>
+              <div class="flex items-center gap-1.5">
+                <button data-preset="25" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface-elevated hover:bg-slate-700">25m</button>
+                <button data-preset="50" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white">50m</button>
+                <button data-preset="60" type="button" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface-elevated hover:bg-slate-700">60m</button>
+                <button id="btn-timer-custom" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface-elevated hover:bg-slate-700 border border-slate-700">Custom</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div id="timer-display" class="text-4xl font-extrabold tabular-nums tracking-tight">50:00</div>
+                <p id="timer-status" class="text-xs text-slate-400 mt-0.5">Ready for next block</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-timer-start" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Start</button>
+                <button id="btn-timer-reset" type="button" class="px-4 py-2.5 rounded-xl bg-surface-elevated hover:bg-slate-700 text-sm font-semibold">Reset</button>
+              </div>
+            </div>
+
+            <div id="timer-custom-row" class="hidden flex flex-wrap items-center gap-2 pt-1">
+              <input id="timer-custom-mins" type="number" min="1" max="240" value="45" class="w-24 rounded-xl bg-surface-elevated border border-slate-700 px-3 py-1.5 text-sm tabular-nums" />
+              <button id="btn-timer-apply-custom" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Set Minutes</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="timer-block-select" class="text-xs text-slate-400">Sync block:</label>
+              <select id="timer-block-select" class="flex-1 min-w-[200px] rounded-xl bg-surface-elevated border border-slate-700 px-3 py-1.5 text-xs"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Subject Split -->
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Daily Subject Split</h3>
+            <span class="text-xs text-slate-500">Live</span>
+          </div>
+          <div id="subject-split-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Balanced Daily Timetable -->
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold">Balanced Daily Timetable (7:30 AM – 11:00 PM)</h3>
+            <span class="text-xs text-slate-400">Edit times, subject, or topic notes (Admin)</span>
+          </div>
+          <div id="timetable-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Daily Accountability Sheet & Self-Reflection -->
+        <div class="print-sheet rounded-2xl bg-surface-card border border-slate-800 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-lg font-bold">Daily Accountability Sheet &amp; Self-Reflection</h3>
+              <p class="text-xs text-slate-400">Saved per date · Auto-syncs to Supabase cloud · Printable &amp; Markdown exportable</p>
+            </div>
+            <div class="no-print flex items-center gap-2">
+              <button id="btn-export-reflection-md" type="button" class="px-3 py-1.5 rounded-xl bg-surface-elevated hover:bg-slate-700 border border-slate-700 text-xs font-semibold">Export .md</button>
+              <button id="btn-print-reflection" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Print Sheet</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-indigo-300">1. Goals for Today</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input id="goal-1" type="text" placeholder="Goal 1: SFG accuracy & OMR discipline" class="reflection-field rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm" />
+              <input id="goal-2" type="text" placeholder="Goal 2: Geography static & atlas mapping" class="reflection-field rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm" />
+              <input id="goal-3" type="text" placeholder="Goal 3: Sociology thinkers & answer outlines" class="reflection-field rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm" />
+              <input id="goal-4" type="text" placeholder="Goal 4: SSB narration / WAT / lecturette" class="reflection-field rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm" />
+              <input id="goal-5" type="text" placeholder="Goal 5: Current Affairs + Mistake Book clear" class="reflection-field rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm md:col-span-2" />
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-indigo-300">2. Self-Reflection Questionnaire</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-slate-300">What went well today?</label>
+                <textarea id="ref-well" rows="2" class="reflection-field w-full rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-slate-300">What caused friction / distractions?</label>
+                <textarea id="ref-friction" rows="2" class="reflection-field w-full rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-slate-300">Target completion % &amp; SFG takeaway</label>
+                <textarea id="ref-target" rows="2" class="reflection-field w-full rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-slate-300">Tomorrow's #1 non-negotiable fix</label>
+                <textarea id="ref-next" rows="2" class="reflection-field w-full rounded-xl bg-surface-elevated border border-slate-700 px-3.5 py-2 text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CALENDAR TAB ==================== -->
+      <section id="tab-calendar" class="tab-panel hidden space-y-5">
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">98-Day Master Calendar</h2>
+            <p class="text-xs text-slate-400">Dec 24, 2026 – Mar 31, 2027 · Click any date to open in Today · SFG badges show 1-day lag</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-month="2026-12" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-elevated hover:bg-slate-700">Dec 2026</button>
+            <button data-month="2027-01" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-elevated hover:bg-slate-700">Jan 2027</button>
+            <button data-month="2027-02" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-elevated hover:bg-slate-700">Feb 2027</button>
+            <button data-month="2027-03" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-elevated hover:bg-slate-700">Mar 2027</button>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-4 sm:p-5">
+          <div class="grid grid-cols-7 gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PHASES TAB ==================== -->
+      <section id="tab-phases" class="tab-panel hidden space-y-5">
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-4">
+          <h2 class="text-lg font-bold">Subject Phases Manager (Admin Exclusive)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="bulk-start" type="date" min="2026-12-24" max="2027-03-31" class="admin-only rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <input id="bulk-end" type="date" min="2026-12-24" max="2027-03-31" class="admin-only rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <input id="bulk-subject" type="text" placeholder="e.g. Polity Revision" class="admin-only rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <button id="btn-bulk-apply" type="button" class="admin-only rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2">Add Phase</button>
+          </div>
+          <div id="phases-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MISTAKES TAB ==================== -->
+      <section id="tab-mistakes" class="tab-panel hidden space-y-5">
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-4">
+          <h2 class="text-lg font-bold">Mistake Book &amp; SFG Error Log</h2>
+          <form id="form-mistake" class="flex flex-wrap gap-3">
+            <input id="mistake-subject" type="text" value="Geography" placeholder="Subject" class="w-40 rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <input id="mistake-topic" type="text" placeholder="Log SFG / OMR / PYQ trap..." required class="flex-1 min-w-[220px] rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <button type="submit" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2">Add Mistake</button>
+          </form>
+          <div id="mistakes-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ANALYTICS TAB ==================== -->
+      <section id="tab-analytics" class="tab-panel hidden space-y-5">
+        <div id="analytics-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-3">
+          <h3 class="text-base font-bold">Subject Hour Breakdown (Logged Days)</h3>
+          <div id="analytics-bars" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CLOUD & CHALLENGE TAB ==================== -->
+      <section id="tab-challenge" class="tab-panel hidden space-y-5">
+        <div class="rounded-2xl bg-surface-card border border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold">Supabase Server Link &amp; Live Challenge</h2>
+              <p class="text-xs text-slate-400">Primary cloud sync for every portal edit, completion, reflection, and mistake; leaderboard compares Admin vs. registered synced players.</p>
+            </div>
+            <span id="supa-status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300">Not Connected</span>
+          </div>
+
+          <form id="form-supa-config" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input id="supa-url" type="url" placeholder="https://xxxx.supabase.co" class="rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <input id="supa-key" type="password" placeholder="Supabase anon key" class="rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <input id="supa-room" type="text" placeholder="Room code (e.g. upsc-2027)" class="rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <input id="supa-name" type="text" placeholder="Your display name" class="rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+            <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center gap-3">
+              <button type="submit" class="admin-only rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2">Save Server &amp; Sync</button>
+              <button id="btn-supa-sync" type="button" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2">Sync My Score &amp; Refresh</button>
+              <button id="btn-copy-sql" type="button" class="rounded-xl bg-surface-elevated hover:bg-slate-700 border border-slate-700 text-sm font-semibold px-4 py-2">Copy Setup SQL</button>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 ml-auto cursor-pointer">
+                <input id="supa-autosync" type="checkbox" checked class="accent-indigo-500 w-4 h-4" />
+                <span>Live Auto-Sync on Every Portal Update</span>
+              </label>
+            </div>
+          </form>
+
+          <div id="challenge-leaderboard" class="space-y-2.5 pt-2"></div>
+          <div class="rounded-xl bg-surface-elevated border border-slate-800 p-4 space-y-3 mt-3"><div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-bold text-indigo-300">Approved Users Roster (GitHub users.json)</h3><div class="flex items-center gap-2"><button id="btn-refresh-gh-roster-planner" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Refresh from GitHub</button><a href="https://github.com/pailotmaibam7/upsc-portal-auth/issues?q=is%3Aissue+is%3Aopen+label%3Aaccess-request" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold">Pending Queue ↗</a></div></div><div id="planner-gh-roster-wrap" class="overflow-x-auto text-xs"></div></div>
+
+          <div id="admin-cloud-password-box" class="admin-only rounded-xl bg-surface-elevated border border-amber-500/30 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-amber-300">Cloud Password Manager (Admin)</h3>
+                <p class="text-xs text-slate-400">Updates apply across all devices &amp; friends via Supabase (<code>sfg_portal_state</code>).</p>
+              </div>
+              <span id="cloud-pass-updated" class="text-[11px] text-slate-400">Not synced yet</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="cfg-admin-pass" type="text" placeholder="New Admin password" class="rounded-xl bg-surface-card border border-slate-700 px-3 py-2 text-sm" />
+              <input id="cfg-friend-pass" type="text" placeholder="New Friend password" class="rounded-xl bg-surface-card border border-slate-700 px-3 py-2 text-sm" />
+              <button id="btn-save-cloud-passwords" type="button" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold px-4 py-2">Save &amp; Push Passwords</button>
+            </div>
+          </div>
+
+          <details class="rounded-xl bg-surface-elevated border border-slate-800 p-4">
+            <summary class="cursor-pointer text-xs font-bold text-indigo-300">First-Time Supabase SQL Setup</summary>
+            <pre id="supa-sql-code" class="mt-3 text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap">create table if not exists public.study_challenge (
+  id text primary key,
+  room_code text not null,
+  player_name text not null,
+  role text not null default 'friend',
+  total_hours numeric not null default 0,
+  today_pct integer not null default 0,
+  active_days integer not null default 0,
+  mistakes_resolved integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+alter table public.study_challenge enable row level security;
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.study_challenge to anon, authenticated;
+drop policy if exists "Allow room read/write" on public.study_challenge;
+create policy "Allow room read/write" on public.study_challenge for all to anon, authenticated using (true) with check (true);</pre>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Block Edit Modal -->
+  <div id="modal-edit-block" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-surface-card border border-slate-700 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-block-title" class="text-base font-bold">Edit Study Block</h3>
+        <button id="btn-close-modal" type="button" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+      <form id="form-edit-block" class="space-y-3">
+        <input id="edit-block-id" type="hidden" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Start</label>
+            <input id="edit-block-start" type="text" required class="w-full rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">End</label>
+            <input id="edit-block-end" type="text" required class="w-full rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Subject</label>
+          <input id="edit-block-subject" type="text" required class="w-full rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Hours</label>
+          <input id="edit-block-hours" type="number" step="0.5" min="0" max="12" required class="w-full rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Topic / Notes</label>
+          <input id="edit-block-topic" type="text" class="w-full rounded-xl bg-surface-elevated border border-slate-700 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="btn-delete-block" type="button" class="px-3 py-2 rounded-xl bg-rose-600/20 text-rose-300 text-xs font-semibold">Delete</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Save Block</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'pailot_upsc_portal_v2';
+      const START_DATE = '2026-12-24';
+      const END_DATE = '2027-03-31';
+
+      const AUTH_CONFIG = {
+        adminUser: 'pailotmaibam7',
+        adminPass: 'Pailot@786',
+        friendPass: 'LovelyFriend'
+      };
+      const AUTH_ROW_ID = 'auth_credentials_v1';
+
+    // ---------- SHARED GITHUB ROSTER AUTH (SINGLE SOURCE OF TRUTH) ----------
+    const GH_AUTH_CFG = {
+      owner: 'pailotmaibam7',
+      repo: 'upsc-portal-auth',
+      branch: 'main'
+    };
+    const GH_ROSTER_CACHE_KEY = 'pm_gh_roster_cache_v1';
+
+    function ghRosterUrl() {
+      return `https://raw.githubusercontent.com/${GH_AUTH_CFG.owner}/${GH_AUTH_CFG.repo}/${GH_AUTH_CFG.branch}/users.json?v=${Date.now()}`;
+    }
+    function ghIssuesQueueUrl() {
+      return `https://github.com/${GH_AUTH_CFG.owner}/${GH_AUTH_CFG.repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aaccess-request`;
+    }
+    function ghBuildIssueUrl({ username, label, portal, hash }) {
+      const title = encodeURIComponent(`[Access Request] ${username} (${portal})`);
+      const body = encodeURIComponent(
+        `### Username (lowercase, no spaces)\n${username}\n\n` +
+        `### Display Name\n${label}\n\n` +
+        `### Portal Requested\n${portal}\n\n` +
+        `### SHA-256 Password Hash (auto-filled by portal)\n${hash}\n`
+      );
+      return `https://github.com/${GH_AUTH_CFG.owner}/${GH_AUTH_CFG.repo}/issues/new?template=user-access.yml&labels=access-request&title=${title}&body=${body}`;
+    }
+    function defaultAdminOnlyRoster() {
+      return {
+        pailotmaibam7: {
+          username: 'pailotmaibam7',
+          label: 'Pailot Maibam',
+          role: 'admin',
+          portals: ['prelims', 'sfg', 'planner'],
+          hash: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',
+          grantedAt: '2026-12-24'
+        }
+      };
+    }
+    async function ghSha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    function readCachedGhRoster() {
+      try {
+        const raw = localStorage.getItem(GH_ROSTER_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.users && typeof parsed.users === 'object') {
+          return { users: parsed.users, fetchedAt: parsed.fetchedAt || '' };
+        }
+      } catch {}
+      return { users: defaultAdminOnlyRoster(), fetchedAt: '' };
+    }
+    async function fetchGhRoster(force = false) {
+      const cached = readCachedGhRoster();
+      try {
+        const res = await fetch(ghRosterUrl(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const users = (json && json.users && typeof json.users === 'object') ? json.users : {};
+        // Ensure pailotmaibam7 is always admin
+        const fallbackAdmin = defaultAdminOnlyRoster().pailotmaibam7;
+        users.pailotmaibam7 = Object.assign({}, fallbackAdmin, users.pailotmaibam7 || {}, { role: 'admin' });
+        const payload = { users, fetchedAt: new Date().toISOString() };
+        try { localStorage.setItem(GH_ROSTER_CACHE_KEY, JSON.stringify(payload)); } catch {}
+        return payload;
+      } catch (e) {
+        return { users: cached.users || defaultAdminOnlyRoster(), fetchedAt: cached.fetchedAt || '', error: e.message || String(e) };
+      }
+    }
+    function userHasPortalAccess(userObj, portalKey) {
+      if (!userObj) return false;
+      if (userObj.role === 'admin') return true;
+      const portals = Array.isArray(userObj.portals) ? userObj.portals.map((p) => String(p).toLowerCase()) : ['all'];
+      return portals.includes('all') || portals.includes(String(portalKey).toLowerCase());
+    }
+    function renderGhRosterTableHtml(usersObj) {
+      const list = Object.values(usersObj || {});
+      if (!list.length) return '<div style="font-size:12.5px;color:var(--muted);">No approved users in roster.</div>';
+      return `<table class="tbl"><thead><tr><th>Username</th><th>Display Name</th><th>Role</th><th>Portals</th><th>Granted</th></tr></thead><tbody>` +
+        list.map((u) => `<tr><td><code>@${String(u.username || '')}</code></td><td>${String(u.label || '')}</td><td>${String(u.role || 'user')}</td><td>${Array.isArray(u.portals) ? u.portals.join(', ') : 'all'}</td><td>${String(u.grantedAt || '—')}</td></tr>`).join('') +
+        `</tbody></table>`;
+    }
+
+
+      const SFG_TESTS = [
+        { code: '421101', no: 1, subject: 'Polity', syllabus: 'Basic Concepts, Constitution & Preamble' },
+        { code: '421102', no: 2, subject: 'Polity', syllabus: 'FR, DPSP, FD, Emergency & Amendments' },
+        { code: '421103', no: 3, subject: 'Polity', syllabus: 'Federalism, Centre-State & Bodies' },
+        { code: '421104', no: 4, subject: 'Polity', syllabus: 'Judiciary & Tribunals' },
+        { code: '421105', no: 5, subject: 'Polity', syllabus: 'Parliament, State Legislature & Elections' },
+        { code: '421106', no: 6, subject: 'Polity', syllabus: 'Central/State Executive & Services' },
+        { code: '421107', no: 7, subject: 'Polity', syllabus: 'Local Government, UTs & Governance' },
+        { code: '421108', no: 8, subject: 'Modern History', syllabus: 'Advent of Europeans to 1857 & Reform' },
+        { code: '421109', no: 9, subject: 'Modern History', syllabus: 'Nationalism, INC, Gandhi & NCM' },
+        { code: '421110', no: 10, subject: 'Modern History', syllabus: 'CDM, RTCs, QIM & Partition' },
+        { code: '421111', no: 11, subject: 'Modern History', syllabus: 'Constitutional Developments & Policies' },
+        { code: '421112', no: 12, subject: 'Sci & Tech', syllabus: 'Optics, Sound, Forces & Physics Basics' },
+        { code: '421301', no: 13, subject: 'Revision', syllabus: 'Revision Test (Tests 1–12)' },
+        { code: '421113', no: 14, subject: 'Sci & Tech', syllabus: 'Biology, Cell, Physiology & Biotech' },
+        { code: '421114', no: 15, subject: 'Sci & Tech', syllabus: 'IT, Space, Robotics & Modern Tech' },
+        { code: '421115', no: 16, subject: 'Sci & Tech', syllabus: 'Defence, Nuclear & Nano Tech' },
+        { code: '421116', no: 17, subject: 'Environment', syllabus: 'Ecology, Ecosystems & Biomes' },
+        { code: '322301', no: 18, subject: 'CSAT', syllabus: 'CSAT Full Syllabus (1 Hour)' },
+        { code: '421117', no: 19, subject: 'Environment', syllabus: 'Pollution, EIA & Disaster Management' },
+        { code: '421118', no: 20, subject: 'Environment', syllabus: 'Climate Change, UNFCCC & Finance' },
+        { code: '421119', no: 21, subject: 'Environment', syllabus: 'Biodiversity, Forests & Protected Areas' },
+        { code: '421120', no: 22, subject: 'Economy', syllabus: 'Micro, National Income & Growth' },
+        { code: '421302', no: 23, subject: 'Revision', syllabus: 'Revision Test (Tests 14–17, 19–22)' },
+        { code: '421121', no: 24, subject: 'Economy', syllabus: 'Banking, Monetary Policy & Markets' },
+        { code: '421122', no: 25, subject: 'Economy', syllabus: 'Fiscal Policy, Budget & Public Finance' },
+        { code: '421123', no: 26, subject: 'Economy', syllabus: 'Inflation, Planning & Human Dev' },
+        { code: '322302', no: 27, subject: 'CSAT', syllabus: 'CSAT Full Syllabus (1 Hour)' },
+        { code: '421124', no: 28, subject: 'Economy', syllabus: 'Industry, Services & Infrastructure' },
+        { code: '421125', no: 29, subject: 'Economy', syllabus: 'External Sector, BoP & Global Orgs' },
+        { code: '421126', no: 30, subject: 'Geography', syllabus: 'Earth, Geomorphology & Weathering' },
+        { code: '421127', no: 31, subject: 'Geography', syllabus: 'Landforms & Oceanography' },
+        { code: '421303', no: 32, subject: 'Revision', syllabus: 'Revision Test (Tests 24–26, 28–31)' },
+        { code: '421128', no: 33, subject: 'Geography', syllabus: 'Climatology & World Climates' },
+        { code: '421129', no: 34, subject: 'Geography', syllabus: 'India Physiography, Drainage & Monsoon' },
+        { code: '421130', no: 35, subject: 'Geography', syllabus: 'Resources, Industries & Agriculture' },
+        { code: '421131', no: 36, subject: 'Ancient History', syllabus: 'Stone Age, IVC, Vedic & Mauryas' },
+        { code: '322303', no: 37, subject: 'CSAT', syllabus: 'CSAT Full Syllabus (1 Hour)' },
+        { code: '421132', no: 38, subject: 'Ancient History', syllabus: 'Post-Mauryan, Guptas & Sangam' },
+        { code: '421133', no: 39, subject: 'Medieval History', syllabus: 'Delhi Sultanate, Mughals & Cholas' },
+        { code: '421134', no: 40, subject: 'Medieval History', syllabus: 'Vijayanagara, Marathas & Bhakti/Sufi' },
+        { code: '421135', no: 41, subject: 'Art & Culture', syllabus: 'Architecture, Paintings & Heritage' },
+        { code: '322304', no: 42, subject: 'CSAT', syllabus: 'CSAT Full Syllabus (1 Hour)' },
+        { code: '421136', no: 43, subject: 'Art & Culture', syllabus: 'Music, Dance, Theatre & Philosophy' },
+        { code: '421304', no: 44, subject: 'Revision', syllabus: 'Grand Revision Test (End of Program)' }
+      ];
+
+      const LIVE_FACTS = [
+        { tag: 'SFG #421101', text: 'Secularism in India (42nd Amendment) means the State has no official religion and upholds Sarva Dharma Sambhava.' },
+        { tag: 'Geography · Climatology', text: 'Jet streams steer tropical/temperate disturbances and modulate the onset and withdrawal of the Indian monsoon.' },
+        { tag: 'Sociology · Thinkers', text: 'Max Weber’s Verstehen emphasizes interpretive understanding of social action rather than purely external metrics.' },
+        { tag: 'SSB · OIR & PPDT', text: 'Clear, action-oriented narratives with realistic resource constraints consistently outperform dramatic clichés.' },
+        { tag: 'Prelims Discipline', text: 'A 1-day SFG lag turns morning tests into sharp active-recall checkpoints—log every elimination trap immediately.' }
+      ];
+
+      const DEFAULT_TEMPLATE = [
+        { id: 'b1', start: '07:30 AM', end: '08:30 AM', subject: 'Prelims', hours: 1, isBreak: false, topic: 'SFG Morning Test (OMR simulation)' },
+        { id: 'br1', start: '08:30 AM', end: '09:30 AM', subject: 'Break', hours: 1, isBreak: true, topic: 'Morning Reset — breakfast & breath' },
+        { id: 'b2', start: '09:30 AM', end: '11:30 AM', subject: 'Prelims', hours: 2, isBreak: false, topic: 'Geography Static & Post-SFG Analysis' },
+        { id: 'br2', start: '11:30 AM', end: '12:30 PM', subject: 'Break', hours: 1, isBreak: true, topic: 'Noon Break — lunch & eye rest' },
+        { id: 'b3', start: '12:30 PM', end: '03:00 PM', subject: 'Sociology', hours: 2.5, isBreak: false, topic: 'Sociology Part 1 — Core thinkers & theory' },
+        { id: 'b4', start: '03:00 PM', end: '04:30 PM', subject: 'SSB', hours: 1.5, isBreak: false, topic: 'SSB & Spoken English — PPDT, WAT/SRT, lecturettes' },
+        { id: 'br3', start: '04:30 PM', end: '05:30 PM', subject: 'Break', hours: 1, isBreak: true, topic: 'Evening Break — walk, tea & reset' },
+        { id: 'b5', start: '05:30 PM', end: '07:30 PM', subject: 'Sociology', hours: 2, isBreak: false, topic: 'Sociology Part 2 — Mains outlines & notes' },
+        { id: 'br4', start: '07:30 PM', end: '08:00 PM', subject: 'Break', hours: 0.5, isBreak: true, topic: 'Dinner Break' },
+        { id: 'b6', start: '08:00 PM', end: '10:00 PM', subject: 'Current Affairs', hours: 2, isBreak: false, topic: 'Newspaper & monthly magazine consolidation' },
+        { id: 'b7', start: '10:00 PM', end: '11:00 PM', subject: 'Prelims', hours: 1, isBreak: false, topic: 'Active Recall, Atlas Mapping & Mistake Book' }
+      ];
+
+      function parseISO(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+      function fmtISO(dateObj) {
+        return dateObj.toISOString().slice(0, 10);
+      }
+      function addDays(iso, delta) {
+        const d = parseISO(iso);
+        d.setUTCDate(d.getUTCDate() + delta);
+        return fmtISO(d);
+      }
+      function diffDays(a, b) {
+        return Math.round((parseISO(a) - parseISO(b)) / 86400000);
+      }
+      function weekdayName(iso) {
+        return parseISO(iso).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
+      }
+
+      function defaultPhases() {
+        return [
+          { id: 'ph1', name: 'Geography', start: '2026-12-24', end: '2027-01-03', subtopics: 'Geomorphology, Climatology, Oceanography, Indian & Human Geo' },
+          { id: 'ph2', name: 'Polity & Governance', start: '2027-01-04', end: '2027-01-17', subtopics: 'Constitution, Parliament, Judiciary, Federalism' },
+          { id: 'ph3', name: 'Economy & Budget', start: '2027-01-18', end: '2027-02-05', subtopics: 'Banking, Fiscal, External Sector, Survey' },
+          { id: 'ph4', name: 'Environment & Sci-Tech', start: '2027-02-06', end: '2027-02-21', subtopics: 'Ecology, Biodiversity, Biotech, Space' },
+          { id: 'ph5', name: 'History & Art/Culture', start: '2027-02-22', end: '2027-03-31', subtopics: 'Ancient, Medieval, Modern, Full Mock Consolidation' }
+        ];
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              theme: parsed.theme || 'dark',
+              role: parsed.role || 'admin',
+              friendName: parsed.friendName || 'Friend',
+              gatewayPhoto: parsed.gatewayPhoto || '',
+              sfgLagEnabled: parsed.sfgLagEnabled !== false,
+              phases: Array.isArray(parsed.phases) && parsed.phases.length ? parsed.phases : defaultPhases(),
+              days: parsed.days || {},
+              reflections: parsed.reflections || {},
+              mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [
+                { id: 'm1', subject: 'Geography', topic: 'Transform vs Convergent plate boundaries', resolved: false },
+                { id: 'm2', subject: 'Sociology', topic: 'Durkheim: Mechanical vs Organic solidarity', resolved: false }
+              ],
+              supabase: Object.assign({ url: '', key: '', room: 'upsc-2027-warriors', name: 'Pailot Maibam', autoSync: true, lastSync: '' }, parsed.supabase || {}),
+              cloudAuth: Object.assign({ adminPass: AUTH_CONFIG.adminPass, friendPass: AUTH_CONFIG.friendPass, updatedAt: '' }, parsed.cloudAuth || {})
+            };
+          }
+        } catch (err) {
+          console.warn('State load error:', err);
+        }
+        return {
+          theme: 'dark',
+          role: 'admin',
+          friendName: 'Friend',
+          gatewayPhoto: '',
+          sfgLagEnabled: true,
+          phases: defaultPhases(),
+          days: {},
+          reflections: {},
+          mistakes: [
+            { id: 'm1', subject: 'Geography', topic: 'Transform vs Convergent plate boundaries', resolved: false },
+            { id: 'm2', subject: 'Sociology', topic: 'Durkheim: Mechanical vs Organic solidarity', resolved: false }
+          ],
+          supabase: { url: '', key: '', room: 'upsc-2027-warriors', name: 'Pailot Maibam', autoSync: true, lastSync: '' },
+          cloudAuth: { adminPass: AUTH_CONFIG.adminPass, friendPass: AUTH_CONFIG.friendPass, updatedAt: '' }
+        };
+      }
+
+      let state = loadState();
+      let isAuthenticated = false;
+      let currentDate = '2026-12-24';
+      let currentMonth = '2026-12';
+      let currentTab = 'today';
+      let factIdx = 0;
+      let factPaused = false;
+      let syncTimer = null;
+
+      let timerTotalSec = 50 * 60;
+      let timerRemainingSec = 50 * 60;
+      let timerRunning = false;
+      let timerInterval = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Save error:', err);
+        }
+      }
+
+      function isAdmin() {
+        return state.role === 'admin';
+      }
+
+      function showToast(msg, type = 'info') {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-2xl border backdrop-blur-md ' +
+          (type === 'error'
+            ? 'bg-rose-950/95 text-rose-100 border-rose-500/50'
+            : 'bg-slate-900/95 text-slate-100 border-indigo-500/40');
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        if (state.theme === 'light') {
+          html.classList.remove('dark');
+          document.body.className = 'bg-surface-light text-slate-900 min-h-screen antialiased';
+        } else {
+          html.classList.add('dark');
+          document.body.className = 'bg-surface-dark text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30';
+        }
+      }
+
+      function applyGatewayPhoto() {
+        const img = document.getElementById('gateway-hero-photo');
+        if (!img) return;
+        if (state.gatewayPhoto) {
+          img.src = state.gatewayPhoto;
+          img.classList.remove('hidden');
+        } else {
+          img.classList.add('hidden');
+        }
+      }
+
+      function applyGatewayLock() {
+        const gw = document.getElementById('gateway-screen');
+        const shell = document.getElementById('portal-shell');
+        if (!gw || !shell) return;
+        if (isAuthenticated) {
+          gw.classList.add('hidden');
+          shell.classList.remove('hidden');
+        } else {
+          shell.classList.add('hidden');
+          gw.classList.remove('hidden');
+        }
+      }
+
+      function applyRolePermissions() {
+        const admin = isAdmin();
+        const rolePill = document.getElementById('role-pill');
+        if (rolePill) {
+          rolePill.textContent = admin ? 'Admin' : `Friend (${state.friendName})`;
+          rolePill.className = admin
+            ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30'
+            : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30';
+        }
+        document.querySelectorAll('.admin-only').forEach((el) => {
+          el.disabled = !admin;
+          el.classList.toggle('opacity-40', !admin);
+          el.classList.toggle('pointer-events-none', !admin);
+        });
+        ['supa-url', 'supa-key', 'supa-room'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = !admin;
+        });
+      }
+
+      function getPhaseForDate(iso) {
+        return state.phases.find((p) => iso >= p.start && iso <= p.end) || state.phases[state.phases.length - 1];
+      }
+
+      function getSfgForDate(iso) {
+        const lagOffset = state.sfgLagEnabled ? -1 : 0;
+        const effectiveIso = addDays(iso, lagOffset);
+        const dayIdx = diffDays(effectiveIso, '2026-12-21');
+        if (dayIdx < 0) return null;
+        return SFG_TESTS[dayIdx % SFG_TESTS.length];
+      }
+
+      function ensureDayBlocks(iso) {
+        if (!state.days[iso]) {
+          state.days[iso] = DEFAULT_TEMPLATE.map((b) => ({ ...b, done: false }));
+        }
+        return state.days[iso];
+      }
+
+      function computeTotals() {
+        let totalHours = 0;
+        let activeDays = 0;
+        let todayPct = 0;
+        const subjectHours = {};
+
+        Object.entries(state.days).forEach(([iso, blocks]) => {
+          let dayDoneHrs = 0;
+          blocks.forEach((b) => {
+            if (!b.isBreak && b.done) {
+              const h = Number(b.hours) || 0;
+              totalHours += h;
+              dayDoneHrs += h;
+              subjectHours[b.subject] = (subjectHours[b.subject] || 0) + h;
+            }
+          });
+          if (dayDoneHrs > 0) activeDays += 1;
+          if (iso === currentDate) {
+            const studyBlocks = blocks.filter((b) => !b.isBreak);
+            const doneCount = studyBlocks.filter((b) => b.done).length;
+            todayPct = studyBlocks.length ? Math.round((doneCount / studyBlocks.length) * 100) : 0;
+          }
+        });
+
+        const mistakesResolved = state.mistakes.filter((m) => m.resolved).length;
+        return { totalHours: Number(totalHours.toFixed(1)), activeDays, todayPct, mistakesResolved, subjectHours };
+      }
+
+      function scheduleAutoSync() {
+        if (!state.supabase.autoSync || !state.supabase.url || !state.supabase.key || !state.supabase.room) return;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => syncSupabase(true, true), 900);
+      }
+
+      function renderLiveFact() {
+        const fact = LIVE_FACTS[factIdx % LIVE_FACTS.length];
+        const badge = document.getElementById('fact-badge');
+        const text = document.getElementById('fact-text');
+        const strip = document.getElementById('header-fact-strip');
+        if (badge) badge.textContent = fact.tag;
+        if (text) text.textContent = fact.text;
+        if (strip) strip.textContent = `${fact.tag} · ${fact.text}`;
+      }
+
+      function rotateFact(step = 1) {
+        factIdx = (factIdx + step + LIVE_FACTS.length) % LIVE_FACTS.length;
+        renderLiveFact();
+      }
+
+      function renderToday() {
+        const blocks = ensureDayBlocks(currentDate);
+        const phase = getPhaseForDate(currentDate);
+        const sfg = getSfgForDate(currentDate);
+
+        document.getElementById('today-date-input').value = currentDate;
+        document.getElementById('today-weekday').textContent = weekdayName(currentDate);
+        document.getElementById('today-phase-badge').textContent = phase ? phase.name : 'Phase';
+        document.getElementById('today-subtopic-badge').textContent = phase ? phase.subtopics : '';
+        document.getElementById('toggle-sfg-lag').checked = state.sfgLagEnabled;
+
+        if (sfg) {
+          document.getElementById('today-sfg-badge').textContent = `SFG #${sfg.no} [${sfg.code}]${state.sfgLagEnabled ? ' · 1d Lag' : ''}`;
+          document.getElementById('sfg-test-title').textContent = `Test #${sfg.no} [${sfg.code}] — ${sfg.subject}`;
+          document.getElementById('sfg-test-syllabus').textContent = sfg.syllabus;
+        } else {
+          document.getElementById('today-sfg-badge').textContent = 'Pre-SFG';
+          document.getElementById('sfg-test-title').textContent = 'No SFG test mapped';
+          document.getElementById('sfg-test-syllabus').textContent = 'Use active recall or PYQ review.';
+        }
+
+        const studyBlocks = blocks.filter((b) => !b.isBreak);
+        const doneCount = studyBlocks.filter((b) => b.done).length;
+        const pct = studyBlocks.length ? Math.round((doneCount / studyBlocks.length) * 100) : 0;
+        const studyHrs = studyBlocks.reduce((acc, b) => acc + (Number(b.hours) || 0), 0);
+        const breakHrs = blocks.filter((b) => b.isBreak).reduce((acc, b) => acc + (Number(b.hours) || 0), 0);
+
+        document.getElementById('progress-pct').textContent = `${pct}%`;
+        document.getElementById('progress-blocks-text').textContent = `${doneCount} of ${studyBlocks.length} study blocks`;
+        document.getElementById('progress-hours-text').textContent = `${studyHrs}h study · ${breakHrs}h break`;
+        const circle = document.getElementById('progress-ring-circle');
+        if (circle) circle.style.strokeDashoffset = String(264 - (264 * pct) / 100);
+
+        // Sync block dropdown
+        const sel = document.getElementById('timer-block-select');
+        sel.innerHTML = studyBlocks.map((b) => `<option value="${b.id}">${b.start} · ${b.subject} (${b.hours}h)</option>`).join('');
+
+        // Subject split
+        const splitMap = {};
+        studyBlocks.forEach((b) => {
+          splitMap[b.subject] = (splitMap[b.subject] || 0) + (Number(b.hours) || 0);
+        });
+        document.getElementById('subject-split-grid').innerHTML = Object.entries(splitMap).map(([subj, hrs]) => `
+          <div class="rounded-xl bg-surface-elevated border border-slate-800 p-3">
+            <div class="text-xs text-slate-400">${subj}</div>
+            <div class="text-lg font-extrabold tabular-nums mt-0.5">${hrs}h</div>
+          </div>
+        `).join('');
+
+        // Timetable list
+        document.getElementById('timetable-list').innerHTML = blocks.map((b) => `
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border ${b.isBreak ? 'border-slate-800/70 bg-surface-dark/60' : 'border-slate-800 bg-surface-elevated'} p-3.5">
+            <div class="flex items-start gap-3 min-w-0">
+              ${b.isBreak
+                ? '<span class="mt-0.5 px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-400">BREAK</span>'
+                : `<input type="checkbox" data-toggle-block="${b.id}" ${b.done ? 'checked' : ''} class="mt-1 w-4 h-4 accent-indigo-500 cursor-pointer" />`}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-300 tabular-nums">${b.start} – ${b.end}</span>
+                  <span class="text-sm font-bold ${b.done ? 'line-through text-slate-400' : ''}">${b.subject}</span>
+                  ${!b.isBreak ? `<span class="text-xs text-slate-400 tabular-nums">(${b.hours}h)</span>` : ''}
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">${b.topic || ''}</p>
+              </div>
+            </div>
+            <button type="button" data-edit-block="${b.id}" class="admin-only px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Edit</button>
+          </div>
+        `).join('');
+
+        // Reflection sheet
+        const ref = state.reflections[currentDate] || {};
+        document.getElementById('goal-1').value = ref.g1 || '';
+        document.getElementById('goal-2').value = ref.g2 || '';
+        document.getElementById('goal-3').value = ref.g3 || '';
+        document.getElementById('goal-4').value = ref.g4 || '';
+        document.getElementById('goal-5').value = ref.g5 || '';
+        document.getElementById('ref-well').value = ref.well || '';
+        document.getElementById('ref-friction').value = ref.friction || '';
+        document.getElementById('ref-target').value = ref.target || '';
+        document.getElementById('ref-next').value = ref.next || '';
+
+        applyRolePermissions();
+      }
+
+      function renderCalendar() {
+        const [y, m] = currentMonth.split('-').map(Number);
+        const firstDay = new Date(Date.UTC(y, m - 1, 1));
+        const startOffset = (firstDay.getUTCDay() + 6) % 7;
+        const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+
+        document.querySelectorAll('.month-pill').forEach((btn) => {
+          const active = btn.dataset.month === currentMonth;
+          btn.className = `month-pill px-3 py-1.5 rounded-xl text-xs font-semibold ${active ? 'bg-indigo-600 text-white' : 'bg-surface-elevated hover:bg-slate-700'}`;
+        });
+
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+          cells.push('<div class="min-h-[84px] rounded-xl bg-surface-dark/30"></div>');
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${currentMonth}-${String(d).padStart(2, '0')}`;
+          const inRange = iso >= START_DATE && iso <= END_DATE;
+          const phase = inRange ? getPhaseForDate(iso) : null;
+          const sfg = inRange ? getSfgForDate(iso) : null;
+          const isSelected = iso === currentDate;
+          cells.push(`
+            <button type="button" data-cal-date="${iso}" ${!inRange ? 'disabled' : ''}
+              class="min-h-[84px] text-left rounded-xl p-2 border transition flex flex-col justify-between ${
+                isSelected ? 'border-indigo-400 bg-indigo-950/50' : 'border-slate-800 bg-surface-elevated hover:border-slate-600'
+              } ${!inRange ? 'opacity-30 cursor-not-allowed' : ''}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold tabular-nums">${d}</span>
+                ${sfg ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">SFG#${sfg.no}</span>` : ''}
+              </div>
+              ${phase ? `<span class="mt-1 inline-block truncate rounded px-1.5 py-0.5 text-[10px] font-semibold bg-indigo-600/80 text-white">${phase.name}</span>` : ''}
+            </button>
+          `);
+        }
+        document.getElementById('calendar-grid').innerHTML = cells.join('');
+      }
+
+      function renderPhases() {
+        document.getElementById('phases-list').innerHTML = state.phases.map((p, idx) => `
+          <div class="rounded-xl bg-surface-elevated border border-slate-800 p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <input data-phase-idx="${idx}" data-phase-field="name" value="${p.name}" class="admin-only sm:col-span-3 rounded-lg bg-surface-card border border-slate-700 px-3 py-1.5 text-sm font-semibold" />
+            <input type="date" data-phase-idx="${idx}" data-phase-field="start" value="${p.start}" class="admin-only sm:col-span-2 rounded-lg bg-surface-card border border-slate-700 px-2.5 py-1.5 text-xs" />
+            <input type="date" data-phase-idx="${idx}" data-phase-field="end" value="${p.end}" class="admin-only sm:col-span-2 rounded-lg bg-surface-card border border-slate-700 px-2.5 py-1.5 text-xs" />
+            <input data-phase-idx="${idx}" data-phase-field="subtopics" value="${p.subtopics || ''}" class="admin-only sm:col-span-5 rounded-lg bg-surface-card border border-slate-700 px-3 py-1.5 text-xs" />
+          </div>
+        `).join('');
+        applyRolePermissions();
+      }
+
+      function renderMistakes() {
+        document.getElementById('mistakes-list').innerHTML = state.mistakes.length
+          ? state.mistakes.map((m) => `
+            <div class="flex items-center justify-between gap-3 rounded-xl bg-surface-elevated border border-slate-800 p-3">
+              <label class="flex items-center gap-3 cursor-pointer min-w-0">
+                <input type="checkbox" data-mistake-id="${m.id}" ${m.resolved ? 'checked' : ''} class="w-4 h-4 accent-emerald-500" />
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-500/20 text-indigo-300">${m.subject}</span>
+                <span class="text-sm truncate ${m.resolved ? 'line-through text-slate-400' : ''}">${m.topic}</span>
+              </label>
+              <button type="button" data-del-mistake="${m.id}" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Remove</button>
+            </div>
+          `).join('')
+          : '<p class="text-xs text-slate-400">No mistakes logged yet.</p>';
+      }
+
+      function renderAnalytics() {
+        const totals = computeTotals();
+        document.getElementById('analytics-kpis').innerHTML = [
+          ['Completed Hours', `${totals.totalHours}h`],
+          ['Active Days', totals.activeDays],
+          ['Today Progress', `${totals.todayPct}%`],
+          ['Mistakes Cleared', totals.mistakesResolved]
+        ].map(([label, val]) => `
+          <div class="rounded-2xl bg-surface-card border border-slate-800 p-4">
+            <div class="text-xs text-slate-400">${label}</div>
+            <div class="text-2xl font-extrabold tabular-nums mt-1">${val}</div>
+          </div>
+        `).join('');
+
+        const entries = Object.entries(totals.subjectHours);
+        const maxH = Math.max(1, ...entries.map(([, h]) => h));
+        document.getElementById('analytics-bars').innerHTML = entries.length
+          ? entries.map(([subj, hrs]) => `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold"><span>${subj}</span><span class="tabular-nums">${hrs}h</span></div>
+              <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-indigo-500 rounded-full" style="width:${Math.round((hrs / maxH) * 100)}%"></div>
+              </div>
+            </div>
+          `).join('')
+          : '<p class="text-xs text-slate-400">Check off study blocks on Today to build your subject breakdown.</p>';
+      }
+
+      function renderChallengeInputs() {
+        document.getElementById('supa-url').value = state.supabase.url || '';
+        document.getElementById('supa-key').value = state.supabase.key || '';
+        document.getElementById('supa-room').value = state.supabase.room || 'upsc-2027-warriors';
+        document.getElementById('supa-name').value = state.supabase.name || (isAdmin() ? 'Pailot Maibam' : state.friendName);
+        document.getElementById('supa-autosync').checked = Boolean(state.supabase.autoSync);
+        const admIn = document.getElementById('cfg-admin-pass');
+        const frIn = document.getElementById('cfg-friend-pass');
+        if (admIn) admIn.value = activeAdminPass();
+        if (frIn) frIn.value = activeFriendPass();
+      }
+
+      function activeAdminPass() {
+        return (state.cloudAuth && state.cloudAuth.adminPass) || AUTH_CONFIG.adminPass;
+      }
+      function activeFriendPass() {
+        return (state.cloudAuth && state.cloudAuth.friendPass) || AUTH_CONFIG.friendPass;
+      }
+
+      async function pullCloudAuth(silent = true) {
+        const { url, key } = state.supabase || {};
+        if (!url || !key) return;
+        const base = url.replace(/\/+$/, '');
+        const headers = { apikey: key, Authorization: `Bearer ${key}` };
+        try {
+          const res = await fetch(`${base}/rest/v1/sfg_portal_state?id=eq.${encodeURIComponent(AUTH_ROW_ID)}&select=data,updated_at`, { headers });
+          if (!res.ok) return;
+          const rows = await res.json();
+          const row = Array.isArray(rows) ? rows[0] : null;
+          const d = row && row.data;
+          if (d && (d.adminPass || d.friendPass)) {
+            state.cloudAuth = {
+              adminPass: d.adminPass || activeAdminPass(),
+              friendPass: d.friendPass || activeFriendPass(),
+              updatedAt: row.updated_at || new Date().toISOString()
+            };
+            saveState();
+            const admIn = document.getElementById('cfg-admin-pass');
+            const frIn = document.getElementById('cfg-friend-pass');
+            const updEl = document.getElementById('cloud-pass-updated');
+            if (admIn) admIn.value = state.cloudAuth.adminPass;
+            if (frIn) frIn.value = state.cloudAuth.friendPass;
+            if (updEl) updEl.textContent = `Cloud updated · ${new Date(state.cloudAuth.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            if (!silent) showToast('Cloud passwords refreshed.');
+          }
+        } catch (err) {
+          console.warn('Cloud auth pull error:', err);
+        }
+      }
+
+      async function pushCloudAuth(adminPass, friendPass) {
+        const { url, key } = state.supabase || {};
+        if (!url || !key) {
+          showToast('Configure Supabase URL & anon key first.', 'error');
+          return;
+        }
+        const base = url.replace(/\/+$/, '');
+        const headers = {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=representation'
+        };
+        const payload = [{
+          id: AUTH_ROW_ID,
+          data: { adminPass, friendPass },
+          updated_at: new Date().toISOString()
+        }];
+        const res = await fetch(`${base}/rest/v1/sfg_portal_state?on_conflict=id`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        state.cloudAuth = { adminPass, friendPass, updatedAt: new Date().toISOString() };
+        saveState();
+        const updEl = document.getElementById('cloud-pass-updated');
+        if (updEl) updEl.textContent = `Cloud updated · just now`;
+        showToast('Passwords updated in cloud for all users.');
+      }
+
+      async function pushFullPlannerStateCloud(base, headers, room) {
+        const stateRowId = `planner_state__${room}`;
+        const snapshot = {
+          days: state.days,
+          reflections: state.reflections,
+          mistakes: state.mistakes,
+          phases: state.phases,
+          sfgLagEnabled: state.sfgLagEnabled,
+          updatedBy: state.supabase.name || state.role,
+          updatedAt: new Date().toISOString()
+        };
+        await fetch(`${base}/rest/v1/sfg_portal_state?on_conflict=id`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify([{ id: stateRowId, data: snapshot, updated_at: snapshot.updatedAt }])
+        });
+      }
+
+      async function pullFullPlannerStateCloud(base, headers, room) {
+        const stateRowId = `planner_state__${room}`;
+        const res = await fetch(`${base}/rest/v1/sfg_portal_state?id=eq.${encodeURIComponent(stateRowId)}&select=data,updated_at`, { headers });
+        if (!res.ok) return false;
+        const rows = await res.json();
+        const d = Array.isArray(rows) && rows[0] && rows[0].data;
+        if (!d || typeof d !== 'object') return false;
+        const hasLocalData = Object.keys(state.days || {}).length > 0;
+        if (d.days && typeof d.days === 'object') {
+          state.days = hasLocalData ? Object.assign({}, d.days, state.days) : d.days;
+        }
+        if (d.reflections && typeof d.reflections === 'object') {
+          state.reflections = Object.assign({}, d.reflections, state.reflections || {});
+        }
+        if (Array.isArray(d.mistakes) && d.mistakes.length && !state.mistakes.length) {
+          state.mistakes = d.mistakes;
+        }
+        if (Array.isArray(d.phases) && d.phases.length) {
+          state.phases = d.phases;
+        }
+        if (typeof d.sfgLagEnabled === 'boolean') {
+          state.sfgLagEnabled = d.sfgLagEnabled;
+        }
+        saveState();
+        return true;
+      }
+
+      function renderLeaderboard(rows = []) {
+        const me = computeTotals();
+        const myRow = {
+          player_name: state.supabase.name || (isAdmin() ? 'Pailot Maibam' : state.friendName),
+          role: state.role,
+          total_hours: me.totalHours,
+          today_pct: me.todayPct,
+          active_days: me.activeDays,
+          mistakes_resolved: me.mistakesResolved
+        };
+        const byName = new Map();
+        rows.forEach((r) => {
+          const key = String(r.player_name || '').trim().toLowerCase();
+          if (!key) return;
+          const prev = byName.get(key);
+          if (!prev || String(r.updated_at || '') >= String(prev.updated_at || '')) byName.set(key, r);
+        });
+        const myKey = String(myRow.player_name || '').trim().toLowerCase();
+        byName.set(myKey, Object.assign({}, byName.get(myKey) || {}, myRow));
+        const allRows = Array.from(byName.values());
+        const meObj = allRows.find((r) => String(r.player_name || '').trim().toLowerCase() === myKey);
+        const oppObj = allRows.find((r) => String(r.player_name || '').trim().toLowerCase() !== myKey);
+        const meDone = Boolean(meObj && Number(meObj.today_pct) >= 100);
+        const oppDone = Boolean(oppObj && Number(oppObj.today_pct) >= 100);
+        const bothRevealed = !oppObj || (meDone && oppDone);
+
+        const merged = allRows.sort((a, b) => bothRevealed ? (Number(b.total_hours) - Number(a.total_hours)) : 0);
+
+        document.getElementById('challenge-leaderboard').innerHTML = merged.map((r, i) => {
+          const isMe = String(r.player_name || '').trim().toLowerCase() === myKey;
+          const reveal = isMe || bothRevealed;
+          const rankLabel = bothRevealed ? `#${i + 1}` : '—';
+          const statsLine = reveal
+            ? `Today: ${r.today_pct}% · Active Days: ${r.active_days} · Mistakes Fixed: ${r.mistakes_resolved}`
+            : `Blind Duel Active · ${Number(r.today_pct) >= 100 ? 'Submitted (Hidden until both finish)' : 'In Progress (Hidden)'}`;
+          const hrsText = reveal ? `${Number(r.total_hours).toFixed(1)}h` : 'Hidden';
+          return `
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-elevated border border-slate-800 p-3.5">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600/30 text-indigo-300 font-bold text-xs flex items-center justify-center">${rankLabel}</span>
+              <div>
+                <div class="text-sm font-bold flex items-center gap-2">
+                  <span>${r.player_name}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${r.role === 'admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300'}">${r.role}</span>
+                </div>
+                <div class="text-xs text-slate-400">${statsLine}</div>
+              </div>
+            </div>
+            <div class="text-lg font-extrabold text-indigo-300 tabular-nums">${hrsText}</div>
+          </div>
+        `;
+        }).join('');
+      }
+
+      async function syncSupabase(push = true, silent = false) {
+        const badge = document.getElementById('supa-status-badge');
+        const pill = document.getElementById('sync-pill');
+        const headerStatus = document.getElementById('header-sync-status');
+        const { url, key, room, name } = state.supabase;
+
+        if (!url || !key || !room) {
+          renderLeaderboard([]);
+          return;
+        }
+        const base = url.replace(/\/+$/, '');
+        const headers = {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=representation'
+        };
+
+        try {
+          if (push) {
+            const totals = computeTotals();
+            const payload = [{
+              id: `${room}__${(name || 'player').toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+              room_code: room,
+              player_name: name || 'Player',
+              role: state.role,
+              total_hours: totals.totalHours,
+              today_pct: totals.todayPct,
+              active_days: totals.activeDays,
+              mistakes_resolved: totals.mistakesResolved,
+              updated_at: new Date().toISOString()
+            }];
+            const res = await fetch(`${base}/rest/v1/study_challenge?on_conflict=id`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(await res.text());
+          }
+
+          if (push && isAdmin()) {
+            await pushFullPlannerStateCloud(base, headers, room);
+          } else if (!push) {
+            const pulled = await pullFullPlannerStateCloud(base, headers, room);
+            if (pulled && currentTab === 'today') renderToday();
+          }
+          await pullCloudAuth(true);
+          const qRes = await fetch(`${base}/rest/v1/study_challenge?room_code=eq.${encodeURIComponent(room)}&order=total_hours.desc`, { headers });
+          if (!qRes.ok) throw new Error(await qRes.text());
+          const rows = await qRes.json();
+          renderLeaderboard(rows);
+
+          state.supabase.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          saveState();
+          badge.textContent = `Synced · ${state.supabase.lastSync}`;
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          pill.textContent = 'Cloud Live';
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300';
+          if (headerStatus) headerStatus.textContent = `Supabase synced · ${state.supabase.lastSync}`;
+          if (!silent) showToast('Synced with Supabase server.');
+        } catch (err) {
+          badge.textContent = 'Sync Error';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+          pill.textContent = 'Sync Err';
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300';
+          if (!silent) showToast(`Supabase error: ${err.message}`, 'error');
+        }
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((el) => el.classList.toggle('hidden', el.id !== `tab-${tab}`));
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold ${active ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-surface-elevated'}`;
+        });
+        if (tab === 'today') renderToday();
+        if (tab === 'calendar') renderCalendar();
+        if (tab === 'phases') renderPhases();
+        if (tab === 'mistakes') renderMistakes();
+        if (tab === 'analytics') renderAnalytics();
+        if (tab === 'challenge') {
+          renderChallengeInputs();
+          syncSupabase(false, true);
+        }
+      }
+
+      function updateTimerDisplay() {
+        const m = String(Math.floor(timerRemainingSec / 60)).padStart(2, '0');
+        const s = String(timerRemainingSec % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+      }
+
+      function setTimerMinutes(mins) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('btn-timer-start').textContent = 'Start';
+        timerTotalSec = mins * 60;
+        timerRemainingSec = mins * 60;
+        updateTimerDisplay();
+        document.getElementById('timer-status').textContent = 'Ready for next block';
+      }
+
+      function openEditBlockModal(blockId) {
+        if (!isAdmin()) return;
+        const blocks = ensureDayBlocks(currentDate);
+        const modal = document.getElementById('modal-edit-block');
+        if (blockId) {
+          const b = blocks.find((x) => x.id === blockId);
+          if (!b) return;
+          document.getElementById('modal-block-title').textContent = 'Edit Study Block';
+          document.getElementById('edit-block-id').value = b.id;
+          document.getElementById('edit-block-start').value = b.start;
+          document.getElementById('edit-block-end').value = b.end;
+          document.getElementById('edit-block-subject').value = b.subject;
+          document.getElementById('edit-block-hours').value = b.hours;
+          document.getElementById('edit-block-topic').value = b.topic || '';
+          document.getElementById('btn-delete-block').classList.remove('hidden');
+        } else {
+          document.getElementById('modal-block-title').textContent = 'Add Study Block';
+          document.getElementById('edit-block-id').value = '';
+          document.getElementById('edit-block-start').value = '06:00 AM';
+          document.getElementById('edit-block-end').value = '07:30 AM';
+          document.getElementById('edit-block-subject').value = 'Prelims';
+          document.getElementById('edit-block-hours').value = '1.5';
+          document.getElementById('edit-block-topic').value = '';
+          document.getElementById('btn-delete-block').classList.add('hidden');
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeEditBlockModal() {
+        const modal = document.getElementById('modal-edit-block');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function exportICS(singleDate = null) {
+        const dates = singleDate ? [singleDate] : Object.keys(state.days).sort();
+        const list = dates.length ? dates : [currentDate];
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PAILOT UPSC Portal//EN'];
+        list.forEach((iso) => {
+          const sfg = getSfgForDate(iso);
+          const compact = iso.replace(/-/g, '');
+          lines.push('BEGIN:VEVENT');
+          lines.push(`UID:${iso}-sfg@pailot.portal`);
+          lines.push(`DTSTART;VALUE=DATE:${compact}`);
+          lines.push(`SUMMARY:${sfg ? `SFG #${sfg.no} [${sfg.code}] · ${sfg.subject}` : 'UPSC Study Day'}`);
+          lines.push(`DESCRIPTION:${sfg ? sfg.syllabus : 'Balanced 11h study plan'}`);
+          lines.push('END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = singleDate ? `pailot-${singleDate}.ics` : 'pailot-sfg-2027.ics';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      async function handleGatewayAuth(user, pass, forceFriend = false) {
+        const errEl = document.getElementById('gateway-error');
+        const u = (user || '').trim().toLowerCase();
+        const p = pass || '';
+        const roster = await fetchGhRoster(true);
+        const users = roster.users || {};
+        const account = users[u];
+        const passHash = await ghSha256(p);
+        if (account && userHasPortalAccess(account, 'planner') && account.hash === passHash) {
+          state.role = account.role === 'admin' ? 'admin' : 'user';
+          state.friendName = account.label || u;
+          saveState();
+          isAuthenticated = true;
+          errEl.classList.add('hidden');
+          applyGatewayLock();
+          switchTab('today');
+          showToast(`Signed in as ${account.label} (${state.role}).`);
+          scheduleAutoSync();
+          return;
+        }
+        errEl.textContent = 'Access denied. Only pailotmaibam7 (admin) and approved users in GitHub users.json with planner access can sign in.';
+        errEl.classList.remove('hidden');
+      }
+      async function renderPlannerGhRoster() {
+        const wrap = document.getElementById('planner-gh-roster-wrap');
+        if (!wrap) return;
+        const r = await fetchGhRoster(true);
+        wrap.innerHTML = renderGhRosterTableHtml(r.users || {});
+      }
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'btn-refresh-gh-roster-planner') renderPlannerGhRoster();
+      });
+      function bindEvents() {
+        // Gateway
+        document.getElementById('form-gateway-login').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = document.getElementById('gateway-username').value;
+          const p = document.getElementById('gateway-password').value;
+          handleGatewayAuth(u, p, false);
+          document.getElementById('gateway-password').value = '';
+        });
+
+        document.getElementById('btn-gateway-friend').addEventListener('click', () => {
+          const u = document.getElementById('gateway-username').value;
+          const p = document.getElementById('gateway-password').value;
+          handleGatewayAuth(u, p, true);
+          document.getElementById('gateway-password').value = '';
+        });
+
+        document.getElementById('btn-gateway-theme').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+        });
+
+        document.getElementById('input-gateway-photo').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.gatewayPhoto = reader.result;
+            saveState();
+            applyGatewayPhoto();
+            showToast('Gateway photo updated.');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Facts controls
+        document.getElementById('btn-fact-prev').addEventListener('click', () => rotateFact(-1));
+        document.getElementById('btn-fact-next').addEventListener('click', () => rotateFact(1));
+        document.getElementById('btn-fact-pause').addEventListener('click', (e) => {
+          factPaused = !factPaused;
+          e.currentTarget.textContent = factPaused ? '▶' : '||';
+        });
+
+        // Header controls
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+        });
+        document.getElementById('btn-lock-gateway').addEventListener('click', () => {
+          isAuthenticated = false;
+          document.getElementById('gateway-password').value = '';
+          applyGatewayLock();
+        });
+        document.getElementById('btn-export-ics').addEventListener('click', () => exportICS(null));
+        document.getElementById('btn-export-day-ics').addEventListener('click', () => exportICS(currentDate));
+
+        // Date navigation
+        document.getElementById('btn-prev-day').addEventListener('click', () => {
+          const prev = addDays(currentDate, -1);
+          if (prev >= START_DATE) { currentDate = prev; renderToday(); }
+        });
+        document.getElementById('btn-next-day').addEventListener('click', () => {
+          const next = addDays(currentDate, 1);
+          if (next <= END_DATE) { currentDate = next; renderToday(); }
+        });
+        document.getElementById('today-date-input').addEventListener('change', (e) => {
+          if (e.target.value >= START_DATE && e.target.value <= END_DATE) {
+            currentDate = e.target.value;
+            renderToday();
+          }
+        });
+
+        document.getElementById('toggle-sfg-lag').addEventListener('change', (e) => {
+          if (!isAdmin()) return;
+          state.sfgLagEnabled = e.target.checked;
+          saveState();
+          renderToday();
+          scheduleAutoSync();
+        });
+
+        document.getElementById('btn-reset-day').addEventListener('click', () => {
+          if (!isAdmin()) return;
+          state.days[currentDate] = DEFAULT_TEMPLATE.map((b) => ({ ...b, done: false }));
+          saveState();
+          renderToday();
+          showToast('Day reset to balanced template.');
+          scheduleAutoSync();
+        });
+
+        document.getElementById('btn-add-block').addEventListener('click', () => openEditBlockModal(null));
+        document.getElementById('btn-close-modal').addEventListener('click', closeEditBlockModal);
+
+        document.getElementById('timetable-list').addEventListener('change', (e) => {
+          const id = e.target.dataset.toggleBlock;
+          if (!id) return;
+          const b = ensureDayBlocks(currentDate).find((x) => x.id === id);
+          if (b) {
+            b.done = e.target.checked;
+            saveState();
+            renderToday();
+            scheduleAutoSync();
+          }
+        });
+
+        document.getElementById('timetable-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-edit-block]');
+          if (btn) openEditBlockModal(btn.dataset.editBlock);
+        });
+
+        document.getElementById('form-edit-block').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdmin()) return;
+          const blocks = ensureDayBlocks(currentDate);
+          const id = document.getElementById('edit-block-id').value;
+          const payload = {
+            start: document.getElementById('edit-block-start').value.trim(),
+            end: document.getElementById('edit-block-end').value.trim(),
+            subject: document.getElementById('edit-block-subject').value.trim(),
+            hours: Number(document.getElementById('edit-block-hours').value) || 0,
+            topic: document.getElementById('edit-block-topic').value.trim(),
+            isBreak: false
+          };
+          if (id) {
+            const target = blocks.find((x) => x.id === id);
+            if (target) Object.assign(target, payload);
+          } else {
+            blocks.push({ id: `b_${Date.now()}`, ...payload, done: false });
+          }
+          saveState();
+          closeEditBlockModal();
+          renderToday();
+          showToast('Study block saved.');
+          scheduleAutoSync();
+        });
+
+        document.getElementById('btn-delete-block').addEventListener('click', () => {
+          if (!isAdmin()) return;
+          const id = document.getElementById('edit-block-id').value;
+          state.days[currentDate] = ensureDayBlocks(currentDate).filter((x) => x.id !== id);
+          saveState();
+          closeEditBlockModal();
+          renderToday();
+          scheduleAutoSync();
+        });
+
+        // Reflection auto-save + live sync
+        document.querySelectorAll('.reflection-field').forEach((el) => {
+          el.addEventListener('input', () => {
+            state.reflections[currentDate] = {
+              g1: document.getElementById('goal-1').value,
+              g2: document.getElementById('goal-2').value,
+              g3: document.getElementById('goal-3').value,
+              g4: document.getElementById('goal-4').value,
+              g5: document.getElementById('goal-5').value,
+              well: document.getElementById('ref-well').value,
+              friction: document.getElementById('ref-friction').value,
+              target: document.getElementById('ref-target').value,
+              next: document.getElementById('ref-next').value
+            };
+            saveState();
+            scheduleAutoSync();
+          });
+        });
+
+        document.getElementById('btn-print-reflection').addEventListener('click', () => window.print());
+        document.getElementById('btn-export-reflection-md').addEventListener('click', () => {
+          const r = state.reflections[currentDate] || {};
+          const md = [
+            `# Daily Accountability Sheet — ${currentDate}`,
+            `## Goals`,
+            `- ${r.g1 || ''}`, `- ${r.g2 || ''}`, `- ${r.g3 || ''}`, `- ${r.g4 || ''}`, `- ${r.g5 || ''}`,
+            `## Self-Reflection`,
+            `- **What went well:** ${r.well || ''}`,
+            `- **Friction:** ${r.friction || ''}`,
+            `- **Target & SFG:** ${r.target || ''}`,
+            `- **Next fix:** ${r.next || ''}`
+          ].join('\n');
+          const blob = new Blob([md], { type: 'text/markdown' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `reflection-${currentDate}.md`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Timer
+        document.querySelectorAll('.timer-preset').forEach((btn) => {
+          btn.addEventListener('click', () => setTimerMinutes(Number(btn.dataset.preset)));
+        });
+        document.getElementById('btn-timer-custom').addEventListener('click', () => {
+          document.getElementById('timer-custom-row').classList.toggle('hidden');
+        });
+        document.getElementById('btn-timer-apply-custom').addEventListener('click', () => {
+          const mins = Math.max(1, Math.min(240, Number(document.getElementById('timer-custom-mins').value) || 45));
+          setTimerMinutes(mins);
+          document.getElementById('timer-custom-row').classList.add('hidden');
+        });
+        document.getElementById('btn-timer-start').addEventListener('click', () => {
+          const btn = document.getElementById('btn-timer-start');
+          if (timerRunning) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            btn.textContent = 'Start';
+            document.getElementById('timer-status').textContent = 'Paused';
+          } else {
+            timerRunning = true;
+            btn.textContent = 'Pause';
+            document.getElementById('timer-status').textContent = 'Focus session in progress';
+            timerInterval = setInterval(() => {
+              if (timerRemainingSec > 0) {
+                timerRemainingSec -= 1;
+                updateTimerDisplay();
+              } else {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.textContent = 'Start';
+                document.getElementById('timer-status').textContent = 'Session complete!';
+                showToast('Focus timer finished.');
+              }
+            }, 1000);
+          }
+        });
+        document.getElementById('btn-timer-reset').addEventListener('click', () => {
+          setTimerMinutes(Math.round(timerTotalSec / 60));
+        });
+
+        // Calendar
+        document.querySelectorAll('.month-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentMonth = btn.dataset.month;
+            renderCalendar();
+          });
+        });
+        document.getElementById('calendar-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cal-date]');
+          if (!btn || btn.disabled) return;
+          currentDate = btn.dataset.calDate;
+          switchTab('today');
+        });
+
+        // Phases
+        document.getElementById('phases-list').addEventListener('change', (e) => {
+          if (!isAdmin()) return;
+          const idx = Number(e.target.dataset.phaseIdx);
+          const field = e.target.dataset.phaseField;
+          if (!Number.isNaN(idx) && field && state.phases[idx]) {
+            state.phases[idx][field] = e.target.value;
+            saveState();
+            scheduleAutoSync();
+          }
+        });
+        document.getElementById('btn-bulk-apply').addEventListener('click', () => {
+          if (!isAdmin()) return;
+          const start = document.getElementById('bulk-start').value;
+          const end = document.getElementById('bulk-end').value;
+          const name = document.getElementById('bulk-subject').value.trim();
+          if (!start || !end || !name) { showToast('Fill start, end, and subject.', 'error'); return; }
+          state.phases.push({ id: `ph_${Date.now()}`, name, start, end, subtopics: name });
+          saveState();
+          renderPhases();
+          showToast('Phase added.');
+          scheduleAutoSync();
+        });
+
+        // Mistakes
+        document.getElementById('form-mistake').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const subject = document.getElementById('mistake-subject').value.trim() || 'Geography';
+          const topic = document.getElementById('mistake-topic').value.trim();
+          if (!topic) return;
+          state.mistakes.unshift({ id: `m_${Date.now()}`, subject, topic, resolved: false });
+          saveState();
+          document.getElementById('mistake-topic').value = '';
+          renderMistakes();
+          scheduleAutoSync();
+        });
+        document.getElementById('mistakes-list').addEventListener('change', (e) => {
+          const id = e.target.dataset.mistakeId;
+          const m = state.mistakes.find((x) => x.id === id);
+          if (m) {
+            m.resolved = e.target.checked;
+            saveState();
+            renderMistakes();
+            scheduleAutoSync();
+          }
+        });
+        document.getElementById('mistakes-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-mistake]');
+          if (!btn) return;
+          state.mistakes = state.mistakes.filter((x) => x.id !== btn.dataset.delMistake);
+          saveState();
+          renderMistakes();
+          scheduleAutoSync();
+        });
+
+        // Supabase
+        document.getElementById('form-supa-config').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdmin()) { showToast('Only Admin can configure server URL/key/room.', 'error'); return; }
+          state.supabase = {
+            url: document.getElementById('supa-url').value.trim(),
+            key: document.getElementById('supa-key').value.trim(),
+            room: document.getElementById('supa-room').value.trim() || 'upsc-2027-warriors',
+            name: document.getElementById('supa-name').value.trim() || 'Pailot Maibam',
+            autoSync: document.getElementById('supa-autosync').checked,
+            lastSync: state.supabase.lastSync || ''
+          };
+          saveState();
+          syncSupabase(true);
+        });
+        document.getElementById('btn-supa-sync').addEventListener('click', () => {
+          state.supabase.name = document.getElementById('supa-name').value.trim() || state.supabase.name;
+          saveState();
+          syncSupabase(true);
+        });
+        document.getElementById('supa-autosync').addEventListener('change', (e) => {
+          state.supabase.autoSync = e.target.checked;
+          saveState();
+        });
+        document.getElementById('btn-save-cloud-passwords')?.addEventListener('click', async () => {
+          if (!isAdmin()) return;
+          const adm = (document.getElementById('cfg-admin-pass')?.value || '').trim();
+          const fr = (document.getElementById('cfg-friend-pass')?.value || '').trim();
+          if (adm.length < 6 || fr.length < 6) {
+            showToast('Passwords must be at least 6 characters.', 'error');
+            return;
+          }
+          try {
+            await pushCloudAuth(adm, fr);
+          } catch (err) {
+            showToast(`Password sync failed: ${err.message}`, 'error');
+          }
+        });
+
+        document.getElementById('btn-copy-sql').addEventListener('click', () => {
+          const sql = document.getElementById('supa-sql-code').textContent || '';
+          const ta = document.createElement('textarea');
+          ta.value = sql;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Supabase SQL copied.');
+        });
+      }
+
+      // Boot
+      applyTheme();
+      applyGatewayPhoto();
+      applyGatewayLock();
+      renderLiveFact();
+      updateTimerDisplay();
+      bindEvents();
+      if (state.supabase && state.supabase.url && state.supabase.key) {
+        pullCloudAuth(true);
+        if (state.supabase.room) {
+          syncSupabase(false, true);
+        }
+      }
+      setInterval(() => {
+        if (!factPaused) rotateFact(1);
+      }, 9000);
+    })();
+  </script>
+</body>
+</html>
