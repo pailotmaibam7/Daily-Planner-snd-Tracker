@@ -237,7 +237,7 @@
         <div id="soc-overlap-banner" class="rounded-2xl bg-surface-card border border-indigo-500/35 p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">SOCIOLOGY 38-DAY PLAN (DEC 25 – JAN 31)</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">SOCIOLOGY 37-DAY PLAN (DEC 26 – JAN 31)</span>
               <span id="soc-plan-priority" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[11px] font-bold">HIGH</span>
               <span class="text-xs text-slate-400 tabular-nums">12:30–3:00 PM (2.5h) + 5:30–7:30 PM (2.0h) = 4.5h/day</span>
             </div>
@@ -245,7 +245,7 @@
             <p id="soc-plan-p1" class="text-xs text-emerald-300"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-toggle-soc-schedule" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/40 text-xs font-semibold">38-Day Schedule</button>
+            <button id="btn-toggle-soc-schedule" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/40 text-xs font-semibold">37-Day Schedule</button>
             <button id="btn-push-ca-soc" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">Send CA to Sociology Bank</button>
           </div>
 
@@ -853,31 +853,66 @@ create policy "Allow portal state read/write" on public.sfg_portal_state for all
       }
 
 
-      // --- 38-DAY SOCIOLOGY SCHEDULE (DEC 25, 2026 - JAN 31, 2027) | PRIORITY: PAPER II -> PAPER I + OVERLAP ---
-      const SOC_38DAY_PLAN = [
-        { start: '2026-12-25', end: '2026-12-27', p2: 'P-II Sec A · Unit 4: Caste System & Untouchability', p1: 'P-I Sec A · Unit 5: Stratification & Mobility (Overlap)', priority: 'HIGH' },
-        { start: '2026-12-28', end: '2026-12-29', p2: 'P-II Sec A · Unit 6: Social Classes in India', p1: 'P-I Sec A · Unit 4: Marx & Weber on Class/Status', priority: 'HIGH' },
-        { start: '2026-12-30', end: '2027-01-01', p2: 'P-II Sec A · Unit 7: Systems of Kinship in India', p1: 'P-I Sec B · Unit 9: Systems of Kinship & Patriarchy', priority: 'HIGH' },
-        { start: '2027-01-02', end: '2027-01-03', p2: 'P-II Sec A · Unit 8: Religion & Society in India', p1: 'P-I Sec B · Unit 8: Religion & Society (Durkheim/Weber)', priority: 'HIGH' },
-        { start: '2027-01-04', end: '2027-01-05', p2: 'P-II Sec A · Unit 1: Perspectives (Indology, Functionalism, Marxist)', p1: 'P-I Sec A · Unit 1 & 4: Discipline & Thinkers', priority: 'HIGH' },
-        { start: '2027-01-06', end: '2027-01-07', p2: 'P-II Sec A · Unit 2: Impact of Colonial Rule', p1: 'P-I Sec B · Unit 10: Social Change Theories', priority: 'MED' },
-        { start: '2027-01-08', end: '2027-01-09', p2: 'P-II Sec A · Unit 3: Rural & Agrarian Social Structure', p1: 'P-I Sec B · Unit 6: Works & Economic Life (Mode of Prod.)', priority: 'HIGH' },
-        { start: '2027-01-10', end: '2027-01-11', p2: 'P-II Sec A · Unit 5: Tribal Communities in India', p1: 'P-I Sec A · Unit 5: Social Exclusion & Hierarchy', priority: 'MED' },
-        { start: '2027-01-12', end: '2027-01-13', p2: 'P-II Sec B · Visions of Social Change & Constitution', p1: 'P-I Sec B · Unit 10: Agents of Social Change & Education', priority: 'MED' },
-        { start: '2027-01-14', end: '2027-01-16', p2: 'P-II Sec B · Rural & Agrarian Transformation', p1: 'P-I Sec B · Unit 6: Informal Economy & Migration', priority: 'HIGH' },
-        { start: '2027-01-17', end: '2027-01-18', p2: 'P-II Sec B · Industrialization & Urbanization', p1: 'P-I Sec B · Unit 6: Industrial vs Platform Capitalism', priority: 'HIGH' },
-        { start: '2027-01-19', end: '2027-01-21', p2: 'P-II Sec B · Politics and Society (Secularization, Elite)', p1: 'P-I Sec B · Unit 7: Politics, Power Elite & Citizenship', priority: 'HIGH' },
-        { start: '2027-01-22', end: '2027-01-24', p2: 'P-II Sec B · Social Movements in Modern India', p1: 'P-I Sec B · Unit 7: Collective Action & Movements', priority: 'HIGH' },
-        { start: '2027-01-25', end: '2027-01-26', p2: 'P-II Sec B · Population Dynamics & Challenges', p1: 'P-I Sec A · Unit 3: Research Methods (Data/Sampling)', priority: 'MED' },
-        { start: '2027-01-27', end: '2027-01-29', p2: 'P-I Standalone: Unit 2 & 3 (Science, Positivism, Objectivity)', p1: 'Cross-Link: Grounded Theory & Intersectionality', priority: 'HIGH' },
-        { start: '2027-01-30', end: '2027-01-31', p2: 'P-I & P-II Full Revision: 250M Mock & Red Rewrite Queue', p1: 'Consolidation of 1-Page Master Sheets', priority: 'CRIT' }
+      // --- SYNCED WITH SOCIOLOGY MASTER ROOM V17 (DEC 26, 2026 - JAN 31, 2027 | 37 DAYS) ---
+      const V17_UNIT_QUEUE = [
+        { paper: 'II', unit: 'P2 Unit 4: Caste System', overlap: 'Unit 5: Stratification and Mobility', priority: 'CRIT' },
+        { paper: 'II', unit: 'P2 Unit 1: Perspectives on Indian Society', overlap: 'Unit 1: Sociology – The Discipline', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 6: Social Classes in India', overlap: 'Unit 5: Stratification and Mobility', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 7: Systems of Kinship in India', overlap: 'Unit 9: Systems of Kinship', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 8: Religion and Society in India', overlap: 'Unit 8: Religion and Society', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 3: Rural & Agrarian Social Structure', overlap: 'Unit 6: Works and Economic Life', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 10: Rural & Agrarian Transformation', overlap: 'Unit 6: Works and Economic Life', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 11: Industrialization & Urbanization', overlap: 'Unit 10: Social Change in Modern Society', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 12: Politics and Society in India', overlap: 'Unit 7: Politics and Society', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 13: Social Movements in Modern India', overlap: 'Unit 7: Politics and Society', priority: 'HIGH' },
+        { paper: 'II', unit: 'P2 Unit 2: Impact of Colonial Rule', overlap: 'Unit 10: Social Change in Modern Society', priority: 'MED' },
+        { paper: 'II', unit: 'P2 Unit 5: Tribal Communities in India', overlap: 'Unit 5: Stratification and Mobility', priority: 'MED' },
+        { paper: 'II', unit: 'P2 Unit 9: Visions of Social Change', overlap: 'Unit 10: Social Change in Modern Society', priority: 'MED' },
+        { paper: 'II', unit: 'P2 Unit 14: Population Dynamics', overlap: 'Unit 3: Research Methods and Analysis', priority: 'MED' },
+        { paper: 'II', unit: 'P2 Unit 15: Challenges of Social Transformation', overlap: 'Unit 10: Social Change in Modern Society', priority: 'CRIT' },
+        // Paper I remaining core units
+        { paper: 'I', unit: 'Unit 4: Sociological Thinkers', overlap: 'P2 Unit 1: Perspectives on Indian Society', priority: 'CRIT' },
+        { paper: 'I', unit: 'Unit 2: Sociology as Science', overlap: 'Unit 3: Research Methods and Analysis', priority: 'HIGH' },
+        { paper: 'I', unit: 'Unit 3: Research Methods and Analysis', overlap: 'Unit 2: Sociology as Science', priority: 'HIGH' },
+        { paper: 'I', unit: 'Unit 5: Stratification and Mobility', overlap: 'P2 Unit 4: Caste System', priority: 'HIGH' },
+        { paper: 'I', unit: 'Unit 7: Politics and Society', overlap: 'P2 Unit 12: Politics and Society in India', priority: 'HIGH' },
+        { paper: 'I', unit: 'Unit 6: Works and Economic Life', overlap: 'P2 Unit 11: Industrialization & Urbanization', priority: 'MED' },
+        { paper: 'I', unit: 'Unit 8: Religion and Society', overlap: 'P2 Unit 8: Religion and Society in India', priority: 'MED' },
+        { paper: 'I', unit: 'Unit 9: Systems of Kinship', overlap: 'P2 Unit 7: Systems of Kinship in India', priority: 'MED' },
+        { paper: 'I', unit: 'Unit 10: Social Change in Modern Society', overlap: 'P2 Unit 9: Visions of Social Change', priority: 'MED' },
+        { paper: 'I', unit: 'Unit 1: Sociology – The Discipline', overlap: 'P2 Unit 1: Perspectives on Indian Society', priority: 'MED' }
       ];
+
+      function getSocV17Dates() {
+        const dates = [];
+        const cur = new Date('2026-12-26T00:00:00Z');
+        const end = new Date('2027-01-31T00:00:00Z');
+        while (cur <= end) {
+          dates.push(cur.toISOString().slice(0, 10));
+          cur.setUTCDate(cur.getUTCDate() + 1);
+        }
+        return dates;
+      }
+
+      const SOC_38DAY_PLAN = getSocV17Dates().map((iso, idx) => {
+        const queueIdx = Math.min(V17_UNIT_QUEUE.length - 1, Math.floor(idx / 1.48));
+        const item = V17_UNIT_QUEUE[queueIdx];
+        const isSunday = parseISO(iso).getUTCDay() === 0;
+        return {
+          start: iso,
+          end: iso,
+          isSunday,
+          p2: isSunday ? `Sunday Open Mock Test (Paper I/II) — ${item.unit}` : item.unit,
+          p1: isSunday ? `Open Mock Review & Error Log (Overlap: ${item.overlap})` : item.overlap,
+          priority: item.priority
+        };
+      });
 
       function getSocPlanForDate(iso) {
         return SOC_38DAY_PLAN.find(r => iso >= r.start && iso <= r.end) || null;
       }
 
-      // Bridge: push a Current Affairs / Mistake item straight to Sociology Bank via localStorage + Supabase
+            // Bridge: push a Current Affairs / Mistake item straight to Sociology Bank via localStorage + Supabase
       window.sendToSociologyBank = function(text, tag = 'Current Affairs') {
         try {
           const key = 'pailot_soc_ca_bridge_v1';
@@ -971,6 +1006,22 @@ create policy "Allow portal state read/write" on public.sfg_portal_state for all
             document.getElementById('soc-plan-p1').textContent = 'Overlap (Paper I): ' + socPlan.p1;
           } else {
             socBanner.classList.add('hidden');
+          }
+        }
+
+        // Keep b3 (12:30–3:00 PM) and b5 (5:30–7:30 PM) topics synced with Sociology V17
+        if (socPlan) {
+          const b3 = blocks.find((b) => b.id === 'b3');
+          const b5 = blocks.find((b) => b.id === 'b5');
+          if (b3) {
+            b3.topic = socPlan.isSunday
+              ? 'Open Mock Test (Paper I/II) — 2.5h Timed Simulation'
+              : `Reading · ${socPlan.p2} + 1.0h Clubbed Overlap (${socPlan.p1})`;
+          }
+          if (b5) {
+            b5.topic = socPlan.isSunday
+              ? 'Open Mock Review & Error Log (2.0h)'
+              : `1.0h Reading/Notes + 1.0h Answer Writing (≥5 Qs on ${socPlan.p2})`;
           }
         }
 
@@ -1822,7 +1873,7 @@ create policy "Allow portal state read/write" on public.sfg_portal_state for all
           if (!wrap || !tbody) return;
           wrap.classList.toggle('hidden');
           if (!wrap.classList.contains('hidden')) {
-            tbody.innerHTML = SOC_38DAY_PLAN.map(r => `<tr class="${currentDate >= r.start && currentDate <= r.end ? 'bg-indigo-950/50 text-white font-semibold' : 'text-slate-300'}"><td class="py-1.5 pr-2 tabular-nums">${r.start.slice(5)} → ${r.end.slice(5)}</td><td class="py-1.5 pr-2"><span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px]">${r.priority}</span></td><td class="py-1.5 pr-2">${r.p2}</td><td class="py-1.5 text-emerald-300">${r.p1}</td></tr>`).join('');
+            tbody.innerHTML = SOC_38DAY_PLAN.map(r => `<tr class="${currentDate === r.start ? 'bg-indigo-950/50 text-white font-semibold' : 'text-slate-300'}"><td class="py-1.5 pr-2 tabular-nums">${r.start.slice(5)}${r.isSunday ? ' (Sun)' : ''}</td><td class="py-1.5 pr-2"><span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px]">${r.priority}</span></td><td class="py-1.5 pr-2">${r.p2}</td><td class="py-1.5 text-emerald-300">${r.p1}</td></tr>`).join('');
           }
         });
         document.getElementById('analytics-period-pills')?.addEventListener('click', (e) => {
